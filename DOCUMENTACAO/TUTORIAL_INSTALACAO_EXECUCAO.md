@@ -3,7 +3,7 @@
 **Versão:** 1.6
 **Data:** 07/12/2026
 **Autores:** Wellington Fábio Oliveira e Silva, Flávio Vinicius Zeferino de Farias
-**Nota LLM-assisted:** este tutorial foi construído em processo human-in-the-loop LLM-assisted (DeepSeek), com os alunos como curadores e validadores.
+**Nota LLM-assisted:** este tutorial foi construído em processo human-in-the-loop LLM-assisted (DeepSeek e Google Gemini), com os alunos como curadores e validadores.
 
 **Objetivo:** permitir que qualquer pessoa reproduza o experimento completo (instalação do ambiente, restauração do banco, execução dos scripts, leitura e análise dos resultados) em uma máquina com GPU NVIDIA, Windows 11, PostgreSQL 18+ e Ollama.
 
@@ -531,9 +531,9 @@ A estrutura testada é:
 
 ```
 D:\Documents\IFPB_PROJETO_PLN\
-├── DOCUMENTACAO\                     (documentação formal)
+├── README.md                         (visão geral do projeto)
+├── DOCUMENTACAO\                     (documentação técnica detalhada)
 │   ├── TUTORIAL_INSTALACAO_EXECUCAO.md   (este arquivo)
-│   ├── README.md                         (visão geral do projeto)
 │   └── RELATORIO.md                      (relatório completo)
 ├── SCRIPTS\                          (9 scripts Python)
 ├── TESTES\                           (conjunto_teste_ssp_rs.csv e perguntas_ineditas.csv)
@@ -544,10 +544,11 @@ D:\Documents\IFPB_PROJETO_PLN\
 │   ├── dump-ocorrencias_ssp_rs_pln-202611181549.sql   (extraído do zip)
 │   ├── SPJ_DADOS_ABERTOS_OCORRENCIAS_JAN_DEZ_2025.csv
 │   └── SPJ_DADOS_ABERTOS_OCORRENCIAS_JAN_SET_2026.csv
-└── TRABALHO_ESCRITO\                 (artigo SBC em LaTeX)
+└── TRABALHO_ESCRITO\                 (artigo SBC em LaTeX e PDF compilado)
     ├── main.tex
     ├── referencias.bib
     ├── caption2.sty, sbc-template.sty, sbc.bst
+    ├── artigo_text_to_sql_ssp_rs.pdf
     └── figuras\
         └── diagrama_compacto.pdf
 ```
@@ -589,25 +590,27 @@ dir D:\Documents\IFPB_PROJETO_PLN
 07/12/2026  10:00    <DIR>          ..
 07/12/2026  10:00    <DIR>          DATASET
 07/12/2026  10:00    <DIR>          DOCUMENTACAO
+07/12/2026  10:00             8.192 README.md
 07/12/2026  10:00    <DIR>          RESULTADOS
 07/12/2026  10:00    <DIR>          SCRIPTS
 07/12/2026  10:00    <DIR>          TESTES
 07/12/2026  10:00    <DIR>          TRABALHO_ESCRITO
 ```
 
-As 6 pastas listadas (`DATASET`, `DOCUMENTACAO`, `RESULTADOS`, `SCRIPTS`, `TESTES`, `TRABALHO_ESCRITO`) devem aparecer. Se faltar alguma, crie.
+As 6 pastas listadas (`DATASET`, `DOCUMENTACAO`, `RESULTADOS`, `SCRIPTS`, `TESTES`, `TRABALHO_ESCRITO`) e o `README.md` na raiz devem aparecer. Se faltar alguma pasta, crie.
 
 **Conteúdo a colocar em cada pasta:**
 
 | Pasta/arquivo | O que colocar |
 |---|---|
-| `DOCUMENTACAO\` | Os 3 `.md` de documentação (tutorial, README, relatório) |
+| `README.md` (raiz) | Visão geral do repositório |
+| `DOCUMENTACAO\` | Os 2 `.md` de documentação técnica (tutorial e relatório) |
 | `SCRIPTS\` | Os 9 scripts Python (baixar do repositório) |
 | `TESTES\` | `conjunto_teste_ssp_rs.csv` (300 pares) e `perguntas_ineditas.csv` (5 pares) |
 | `RESULTADOS\` | **Vazia** (os scripts preenchem) |
 | `RESULTADOS\PERGUNTAS_INEDITAS\` | **Vazia** (os scripts preenchem) |
 | `DATASET\` | Os 2 CSVs da SSP-RS (seção 4) + o dump `dump-ocorrencias_ssp_rs_pln-202611181549.zip` |
-| `TRABALHO_ESCRITO\` | `main.tex`, `referencias.bib`, `caption2.sty`, `sbc-template.sty`, `sbc.bst` |
+| `TRABALHO_ESCRITO\` | `main.tex`, `referencias.bib`, `caption2.sty`, `sbc-template.sty`, `sbc.bst`, `artigo_text_to_sql_ssp_rs.pdf` |
 | `TRABALHO_ESCRITO\figuras\` | `diagrama_compacto.pdf` |
 
 ### 6.2 Os scripts funcionam em outro caminho?
@@ -638,7 +641,7 @@ C:\Users\joao\PLN\
 
 **Regra prática:** se os nomes das pastas forem **exatamente** `SCRIPTS`, `TESTES`, `RESULTADOS` (maiúsculos) e forem **irmãs**, funciona em qualquer caminho.
 
-**Os arquivos de documentação (em `DOCUMENTACAO/`) e o artigo (em `TRABALHO_ESCRITO/`) não são lidos pelos scripts.** Eles podem estar em qualquer lugar, ou nem existir. O banco e as pastas `TESTES/`, `SCRIPTS/`, `RESULTADOS/` são as únicas dependências.
+**Os arquivos de documentação (o `README.md` na raiz e os arquivos em `DOCUMENTACAO/`) e o artigo (em `TRABALHO_ESCRITO/`) não são lidos pelos scripts.** Eles podem estar em qualquer lugar, ou nem existir. O banco e as pastas `TESTES/`, `SCRIPTS/`, `RESULTADOS/` são as únicas dependências.
 
 **Verificação rápida:** rode `python SCRIPTS\baseline.py --lote 3 --senha "SUA_SENHA"` no diretório novo. Se achar o CSV e gerar o resultado, está OK.
 
@@ -1607,7 +1610,7 @@ Ou, em `analise.md` seção 1, ou em `README.md`.
 - **L5 é o pior caso do zero-shot (0,0%).** Exige 3 convenções simultâneas (`unaccent+ILIKE`, `municipio_fato` como contexto, `bairro IS NOT NULL`). O few-shot sobe para 45% porque **o Ex5 ensina a convenção tripla**.
 - **L1 melhora muito com few-shot (5,0% → 30,0%).** O Ex1 ensina `unaccent+ILIKE`. Sem o exemplo, o modelo não descobre.
 - **L2 é estável (43,3% em ambos).** Filtros de data são SQL padrão. Few-shot não acrescenta (o modelo já sabia).
-- **L4 tem regressão (35,0% → 31,7%).** Few-shot **piora** o L4, porque o Ex1 e o Ex3 fazem overcopy (o modelo copia a projeção e o uppercase indevidos).
+- **L4 tem regressão (35,0% → 31,7%).** Few-shot **piora** o L4, porque o Ex1 e o Ex3 induzem cópia rígida de padrões (o modelo copia a projeção e o uso de maiúsculas indevidos).
 - **L3 melhora pouco (31,7% → 41,7%).** GROUP BY é parcialmente aprendido.
 
 **Conclusão da leitura:** o few-shot **não é monotonicamente melhor**. Ganha seletivamente, onde os exemplos ensinam a convenção. Onde a convenção não está nos exemplos, não acrescenta (ou piora).
@@ -1628,7 +1631,7 @@ Ou, em `analise.md` seção 1, ou em `README.md`.
 **Como interpretar:**
 
 - **60 acertos por ambos:** os 60 pares em que o modelo consegue, mesmo sem os 5 exemplos, gerar o SQL correto. Concentram-se em L2 (24) e L3 (19).
-- **9 acertos exclusivos do zero-shot:** os casos em que o **few-shot piorou** (overcopy). São eles: uppercase em 5 casos (IDs 221, 230, 231, 236, 240), projeção excessiva em 2 (58, 86), erro semântico em 2 (12, 95).
+- **9 acertos exclusivos do zero-shot:** os casos em que o **few-shot piorou** (cópia rígida de padrões). São eles: maiúsculas indevidas em 5 casos (IDs 221, 230, 231, 236, 240), projeção excessiva em 2 (58, 86), erro semântico em 2 (12, 95).
 - **55 acertos exclusivos do few-shot:** os casos em que o **few-shot melhorou**. Concentram-se em L5 (27) e L1 (17), juntos 80% do ganho.
 - **176 erros compartilhados:** os casos em que **ambos falham**. É o universo da análise de erros (seção 10.5).
 
@@ -1686,15 +1689,15 @@ Ou, em `analise.md` seção 1, ou em `README.md`.
 **O que cada uma revela:**
 
 - **4i (95 casos):** o modelo **não descobre sozinho** a convenção `unaccent+ILIKE`. Onde o exemplo ensina (Ex1, Ex5), ele aprende. Onde não ensina, erra.
-- **4f (70 casos):** o modelo projeta colunas a mais. Frequentemente **copia o padrão dos exemplos** (overcopy). IDs 58 e 86 são exemplos claros.
+- **4f (70 casos):** o modelo projeta colunas a mais. Frequentemente **copia o padrão dos exemplos** (cópia rígida de padrões). IDs 58 e 86 são exemplos claros.
 - **4a (57 casos):** o modelo **não entende que "crime" é conceito genérico**, que precisa de `grupo_fato='CRIMES'`. Nenhum dos 5 exemplos ensina isso, então persiste.
 
 **Os 7 achados (resumo):**
 
 1. **Concentração do ganho:** 44 dos 55 acertos few-shot estão em L5 (27) + L1 (17) = 80%.
 2. **Mecanismo em L5:** zero-shot errava em 3 dimensões; few-shot aprendeu o Ex5.
-3. **Overcopy:** few-shot copia tiques dos exemplos (uppercase em 5, projeção em 2).
-4. **Under-example:** few-shot não ensina o que os 5 exemplos omitem (4a persiste em 57).
+3. **Cópia rígida de padrões:** few-shot copia hábitos estruturais dos exemplos (maiúsculas indevidas em 5 casos, projeção excessiva em 2).
+4. **Sub-exemplificação:** few-shot não ensina o que os 5 exemplos omitem (4a persiste em 57).
 5. **Alucinação:** few-shot inventa SÃO PAULO (ID 251) e CURIÚVA (ID 255).
 6. **Gabarito inconsistente em L4:** ~30 dos 36 erros são ambiguidade do gabarito.
 7. **Corrupção de literal:** **6 casos** (IDs 148, 149, 156, 176, 178, 180), em três tipos: `'AMEA%C%C'` (149, 156, 178), `'LEÃOESO'` (148, 180) e `'%LESÃO CORPORESCA%'` (176).
@@ -1740,7 +1743,7 @@ Usar o comando 9.4.12 para ver a decomposição exata (60/9/52/160/0/0/3/16). En
 
 **10.6.5 Olhar os erros:**
 
-Abrir `ERROS_CLASSIFICADOS_GERADO.csv` em planilha. Filtrar `classificacao = "4i"` (95 casos), depois `"4f"` (70), depois `"4a"` (57). Para cada um, ler 3-5 linhas para entender o padrão.
+Abrir `ERROS_CLASSIFICADOS_GERADO.csv` em planilha. Filtrar `classificacao = "4i"` (96 casos como rótulo primário; 95 com sobreposição na tabela da seção 10.5), depois `"4f"` (19 primários; 70 com sobreposição), depois `"4a"` (34 primários; 57 com sobreposição). Para cada um, ler 3-5 linhas para entender o padrão.
 
 **10.6.6 Estudar o caso de 5 perguntas:**
 
@@ -1756,7 +1759,7 @@ Para entender um padrão, use o comando 9.4.11 (SQLs completos) ou 9.4.15 (só l
 
 - Corrupção de literal (IDs 148, 149, 156, 176, 178, 180)
 - Alucinação (IDs 251, 255)
-- Overcopy do zero-shot (IDs 58, 86, 221, 230, 231, 236, 240)
+- Cópia rígida de padrões no few-shot (IDs 58, 86, 221, 230, 231, 236, 240)
 - Erro semântico (IDs 12, 95)
 
 **10.6.9 Documentar conclusões:**
@@ -1764,7 +1767,7 @@ Para entender um padrão, use o comando 9.4.11 (SQLs completos) ou 9.4.15 (só l
 Escrever um parágrafo de conclusão pessoal, respondendo:
 
 - **QP1 (desempenho geral):** o modelo atinge 23,0% zero-shot e 38,3% few-shot. Está dentro da faixa de 7B (23,7% a 42,6% da literatura).
-- **QP2 (onde degrada):** L5 é o pior caso zero-shot (0%); L2 é o mais estável (43,3%); L4 tem regressão com few-shot (overcopy).
+- **QP2 (onde degrada):** L5 é o pior caso zero-shot (0%); L2 é o mais estável (43,3%); L4 tem regressão com few-shot (cópia rígida de padrões).
 - **Descoberta principal:** cada via acerta uma competência distinta (padrão vs. semântica).
 - **Limitações:** amostra de 5 perguntas é indicativa; k=5 não foi ablacionado; domínio único.
 
@@ -1793,7 +1796,7 @@ Ao final da análise, você deve conseguir responder:
 - [ ] Qual a distribuição por lote (5 lotes × 3 cenários)
 - [ ] A decomposição exata dos 8 buckets (60/9/52/160/0/0/3/16)
 - [ ] Quais as 3 classificações de erro mais frequentes (4i, 4f, 4a) e seus números (95, 70, 57)
-- [ ] Quais os 7 achados principais (concentração do ganho, overcopy, under-example, alucinação, gabarito inconsistente, corrupção)
+- [ ] Quais os 7 achados principais (concentração do ganho, cópia rígida de padrões, sub-exemplificação, alucinação, gabarito inconsistente, corrupção)
 - [ ] O que o estudo de caso revela (cada via acerta uma competência: padrão / semântica / nenhuma)
 - [ ] Por que as Regras caem 73,7 pp no estudo de caso (calibração, não generalização)
 - [ ] Por que o few-shot = 115 e não 116 (não-determinismo residual)
@@ -1928,11 +1931,12 @@ O `psql -f` não lê `.zip`. Antes de rodar o comando da seção 5.3, **descompa
 - [ ] Modelo baixado (`ollama list` mostra `qwen2.5-coder:7b` com digest `dae161e2...`)
 - [ ] GPU funciona (`ollama ps` mostra `100% GPU`)
 - [ ] Banco restaurado (`SELECT COUNT(*)` retorna 1354884 e 1196825)
-- [ ] Estrutura de pastas criada (`DOCUMENTACAO/`, `SCRIPTS/`, `TESTES/`, `RESULTADOS/`, `DATASET/`, `TRABALHO_ESCRITO/`)
+- [ ] Estrutura de pastas criada (`README.md` na raiz + pastas `DOCUMENTACAO/`, `SCRIPTS/`, `TESTES/`, `RESULTADOS/`, `DATASET/`, `TRABALHO_ESCRITO/`)
+- [ ] Documentação em `DOCUMENTACAO/` (`TUTORIAL_INSTALACAO_EXECUCAO.md` e `RELATORIO.md`)
 - [ ] Scripts em `SCRIPTS/` (9 scripts)
 - [ ] CSVs em `TESTES/` (`conjunto_teste_ssp_rs.csv` e `perguntas_ineditas.csv`)
 - [ ] Dump em `DATASET/` (`.zip` e `.sql` extraído)
-- [ ] Artigo em `TRABALHO_ESCRITO/` (`main.tex`, `referencias.bib`, `figuras/diagrama_compacto.pdf`)
+- [ ] Artigo em `TRABALHO_ESCRITO/` (`main.tex`, `referencias.bib`, `artigo_text_to_sql_ssp_rs.pdf`, `figuras/diagrama_compacto.pdf`)
 
 ### 12.2 Após os 8 comandos
 

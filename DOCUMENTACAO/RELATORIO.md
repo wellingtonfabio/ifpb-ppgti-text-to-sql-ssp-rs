@@ -9,7 +9,7 @@
 **Docentes:** Damires Souza e Alex Cunha
 **Data:** 07/12/2026
 
-**Nota LLM-assisted:** este relatório foi construído em processo human-in-the-loop LLM-assisted (DeepSeek), com os alunos como curadores e validadores.
+**Nota LLM-assisted:** este relatório foi construído em processo human-in-the-loop LLM-assisted (DeepSeek e Google Gemini), com os alunos como curadores e validadores.
 
 **Aviso:** este é um projeto da disciplina, não uma dissertação.
 
@@ -85,8 +85,8 @@ As Regras são **teto otimista** (regras calibradas nos 300 pares). Os LLMs são
 - 9 scripts comentados em `SCRIPTS/`
 - 24 artefatos em `RESULTADOS/` (15 dos 300 pares + 9 do estudo)
 - 214 checagens de integridade (150 dos 300 pares + 64 do estudo)
-- Tutorial de reprodução (v1.5), README e este relatório
-- Artigo SBC (versão final de 29/11/2026)
+- `README.md` na raiz; tutorial de reprodução (v1.6) e este relatório em `DOCUMENTACAO/`
+- Artigo SBC em LaTeX e PDF compilado em `TRABALHO_ESCRITO/` (versão final de 29/11/2026)
 
 ---
 
@@ -391,7 +391,7 @@ ANÁLISE (só lê CSVs, sem banco):
 
 ### 6.6 Reprodutibilidade
 
-Os scripts estão documentados com cabeçalho de 5 linhas e seções `# ----`. O ambiente está integralmente especificado. O conjunto de teste, os CSVs de resultado e os logs estão em `RESULTADOS/`. O projeto pode ser reproduzido em qualquer máquina com PostgreSQL 18+, Python 3.14+, Ollama 0.40+ e GPU com 8 GB de VRAM. O tutorial completo está em `TUTORIAL_INSTALACAO_EXECUCAO.md` (v1.5).
+Os scripts estão documentados com cabeçalho de 5 linhas e seções `# ----`. O ambiente está integralmente especificado. O conjunto de teste, os CSVs de resultado e os logs estão em `RESULTADOS/`. O projeto pode ser reproduzido em qualquer máquina com PostgreSQL 18+, Python 3.14+, Ollama 0.40+ e GPU com 8 GB de VRAM. O tutorial completo está em `DOCUMENTACAO/TUTORIAL_INSTALACAO_EXECUCAO.md` (v1.6).
 
 ---
 
@@ -628,8 +628,8 @@ O `validacao_resultados_cenarios.py` v5 fez 214 checagens de integridade em 16/1
 
 | Classificação | IDs | Descrição |
 |---|---|---|
-| Uppercase indevido em valor literal | 221, 230, 231, 236, 240 (5) | Few-shot forçou "FEMININO", "INDÍGENA" etc. Overcopy do Ex1. |
-| Projeção excessiva com COUNT(*) | 58, 86 (2) | Few-shot adicionou COUNT(*) AS total em listagem. Overcopy do Ex3. |
+| Uppercase indevido em valor literal | 221, 230, 231, 236, 240 (5) | Few-shot forçou "FEMININO", "INDÍGENA" etc. (cópia rígida de padrões do Ex1). |
+| Projeção excessiva com COUNT(*) | 58, 86 (2) | Few-shot adicionou COUNT(*) AS total em listagem (cópia rígida de padrões do Ex3). |
 | Erro semântico de operador ou domínio | 12, 95 (2) | 12: LIKE em vez de ILIKE; 95: DOW (0,6) → (5,6) |
 
 **Nota:** com 116 (histórico), o par 240 virava "ambos acertaram" e o total era 8. Com 115, o par 240 volta para "só zero-shot" e o total é 9.
@@ -690,9 +690,9 @@ Os **2 casos de 5b** são os IDs 251 (`SÃO PAULO`) e 255 (`CURIÚVA`).
 
 **Achado 2 (mecanismo do ganho em L5).** Os 27 Acertos Few-shot em L5 seguem o mesmo padrão. Zero-shot errava em 3 dimensões simultâneas; few-shot aprendeu o Ex5.
 
-**Achado 3 (overcopy).** Few-shot copia tiques dos exemplos. 9 Acertos Zero-shot concentram-se em uppercase indevido (5), projeção excessiva (2) e erros semânticos (2).
+**Achado 3 (cópia rígida de padrões).** Few-shot copia hábitos estruturais dos exemplos. 9 Acertos Zero-shot concentram-se em maiúsculas indevidas (5), projeção excessiva (2) e erros semânticos (2).
 
-**Achado 4 (under-example).** Few-shot não ensina o que os 5 exemplos omitem. `grupo_fato='CRIMES'` para "crime" persiste como erro em 57 casos. Fronteira do período do dia persiste em 24 casos.
+**Achado 4 (sub-exemplificação).** Few-shot não ensina o que os 5 exemplos omitem. `grupo_fato='CRIMES'` para "crime" persiste como erro em 57 casos. Fronteira do período do dia persiste em 24 casos.
 
 **Achado 5 (alucinação).** Em ambiguidade, few-shot alucina. IDs 251 (SÃO PAULO) e 255 (CURIÚVA), ambos com referência indireta ("na capital" / "na capital gaúcha"). São 2 casos confirmados.
 
@@ -874,7 +874,7 @@ O desempenho se degrada de forma desigual entre categorias:
 - **L5 (bairro):** 0% zero-shot. O modelo não descobre sozinho a convenção tripla (`unaccent+ILIKE`, `municipio_fato` como contexto, `bairro IS NOT NULL`).
 - **L1 (filtro simples):** 5,0% zero-shot. O modelo não aplica `unaccent+ILIKE`.
 - **L2 (temporal):** 43,3% em ambos. Date filter é SQL padrão. Few-shot não acrescenta.
-- **L4 (vítima):** 35,0% e 31,7% (regressão de 3,3 pp). Overcopy do Ex1 e Ex3.
+- **L4 (vítima):** 35,0% e 31,7% (regressão de 3,3 pp). Cópia rígida de padrões do Ex1 e Ex3.
 - **L3 (agregação):** 31,7% e 41,7%. Grupo + agregação é parcialmente aprendido.
 
 ### 11.3 Assimetria regras × LLM
@@ -885,7 +885,7 @@ A diferença de 55,4 pp entre as Regras (93,7%) e o few-shot (38,3%) mede o cust
 
 ### 11.4 O que o few-shot ensina (e o que não ensina)
 
-O few-shot ensina convenção do banco: onde a convenção está nos exemplos (unaccent+ILIKE no Ex1, aplicação completa no Ex5), o modelo aprende. Onde a convenção não está (grupo_fato='CRIMES' para "crime", fronteira do período do dia), o modelo persiste no erro. 5 exemplos ensinam o que está nos exemplos, não ensinam o que falta, e podem prejudicar o que eles estilisticamente impõem (overcopy).
+O few-shot ensina convenção do banco: onde a convenção está nos exemplos (unaccent+ILIKE no Ex1, aplicação completa no Ex5), o modelo aprende. Onde a convenção não está (grupo_fato='CRIMES' para "crime", fronteira do período do dia), o modelo persiste no erro. 5 exemplos ensinam o que está nos exemplos, não ensinam o que falta, e podem prejudicar o que eles estilisticamente impõem (cópia rígida de padrões).
 
 ### 11.5 A questão do k=5
 
@@ -959,7 +959,7 @@ A rodada de 12/11/2026 tinha few-shot = 116/300. A reexecução de 15/11/2026 de
 | Tarefa 6 | Regras + orquestrador | Concluída |
 | Tarefa 7 | Avaliação LLM (zero-shot e few-shot) | Concluída |
 | Tarefa 8 | Análise de acertos e erros | Concluída |
-| Tarefa 9 | Reorganização (unificação + tutorial + análise única) | Fases 1–11 concluídas; Fases 12–15 pendentes |
+| Tarefa 9 | Reorganização (unificação + tutorial + análise única) | Fases 1–14 concluídas; Fase 15 pendente |
 | Tarefa 10 | Artigo SBC (6+1 páginas) | Concluída em 29/11/2026 |
 | Tarefa 11 | Slides + ensaio (sem demo ao vivo) | Pendente |
 
@@ -977,10 +977,10 @@ A rodada de 12/11/2026 tinha few-shot = 116/300. A reexecução de 15/11/2026 de
 | 8 | Validação formal dos 7 CSVs | Concluída (150/150 PASS) |
 | 9 | `analise.py` (resumo, comparativo, markdown) | Concluída |
 | 10 | Classificação de erros (300 pares) | Concluída com aproximação; revisão humana pendente |
-| 11 | `TUTORIAL.md` v0.3 (seções 5 e 6) | Concluída; atualizada para v0.4 em 17/11; v1.5 em 30/11 |
+| 11 | `TUTORIAL.md` v0.3 (seções 5 e 6) | Concluída; atualizada para v0.4 em 17/11; v1.5 em 30/11; v1.6 em 07/12 |
 | 12 | Revisar `README.md` | Concluída em 30/11 (v3.2) |
 | 13 | Reescrever `RELATORIO_TECNICO_COMPLETO.md` (v0.96) | Concluída em 16/11; unificada em v1.0 em 25/11; v1.5 em 07/12 |
-| 14 | Triar `.md` de `TEMP/` → `DOCUMENTACAO/` | Concluída em 25/11 (3 arquivos em DOCUMENTACAO/) |
+| 14 | Triar `.md` de `TEMP/` → `DOCUMENTACAO/` | Concluída em 25/11 (2 arquivos em `DOCUMENTACAO/` e `README.md` na raiz) |
 | 15 | Validar tutorial em cópia do banco | Pendente |
 
 ### 12.3 Decisões Q1–Q7
@@ -1032,7 +1032,7 @@ Os 3 documentos formais do projeto (`TUTORIAL_INSTALACAO_EXECUCAO.md`, `README.m
 
 | Documento | Versão final | O que sintetiza |
 |---|---|---|
-| `TUTORIAL_INSTALACAO_EXECUCAO.md` | v1.5 (30/11/2026) | Reprodução completa (instalação, dump, execução, leitura, análise, troubleshooting) |
+| `TUTORIAL_INSTALACAO_EXECUCAO.md` | v1.6 (07/12/2026) | Reprodução completa (instalação, dump, execução, leitura, análise, troubleshooting) |
 | `README.md` | v3.2 (07/12/2026) | Visão geral do projeto, contribuições, requisitos, resumo do "como reproduzir" |
 | `RELATORIO.md` | v1.5 (07/12/2026) | Este relatório completo (metodologia, resultados, discussão, cronologia, Apêndice A) |
 
@@ -1048,7 +1048,7 @@ As versões anteriores (TUTORIAL v0.3–v1.4, README v3.0–v3.1, RELATORIO v0.9
 
 **25/11/2026.** Reorganização da estrutura do repositório:
 
-- **`DOCUMENTACAO/`** concentra os 3 `.md` formais (TUTORIAL, README, RELATORIO). Nenhum `.md` fica na raiz.
+- **`DOCUMENTACAO/`** concentra os documentos técnicos formais (`TUTORIAL_INSTALACAO_EXECUCAO.md` e `RELATORIO.md`, além do `README.md` inicialmente, posteriormente movido para a raiz na revisão final de 07/12/2026).
 - **`DATASET/`** contém o dump (`dump-ocorrencias_ssp_rs_pln-202611181549.zip`). Os CSVs originais da SSP-RS não são versionados.
 - **Tutorial** reescrito na v1.2: parte do dump (não da normalização); verificação a cada etapa.
 - **README** reescrito na v3.0: estrutura atualizada.
@@ -1072,10 +1072,10 @@ As versões anteriores (TUTORIAL v0.3–v1.4, README v3.0–v3.1, RELATORIO v0.9
 
 **07/12/2026.** Revisão final e preparação do repositório:
 
-- **`README.md` v3.2 (revisado):** estrutura do repositório com `TRABALHO_ESCRITO/`, dump com o nome real, referência ao Apêndice A do relatório.
+- **`README.md` v3.2 (revisado):** posicionado na raiz do repositório, estrutura com `TRABALHO_ESCRITO/`, dump com o nome real, referência ao Apêndice A do relatório.
 - **`RELATORIO.md` v1.5 (revisado):** Cap. 12.6 e 12.7 **sem menção a arquivos que não fazem parte do pacote entregue**, estrutura atualizada.
-- **`TUTORIAL_INSTALACAO_EXECUCAO.md` v1.5:** mantido.
-- **Preparação do repositório GitHub:** os 3 `.md` passam a ser a documentação oficial; o artigo LaTeX é empacotado em `TRABALHO_ESCRITO/`; o dump vai em `DATASET/`; os CSVs da SSP-RS não são versionados.
+- **`TUTORIAL_INSTALACAO_EXECUCAO.md` v1.6:** estrutura de pastas e terminologia alinhadas.
+- **Preparação do repositório GitHub:** o `README.md` fica na raiz; `TUTORIAL_INSTALACAO_EXECUCAO.md` e `RELATORIO.md` ficam em `DOCUMENTACAO/`; o artigo LaTeX e o PDF compilado (`artigo_text_to_sql_ssp_rs.pdf`) são empacotados em `TRABALHO_ESCRITO/`; o dump vai em `DATASET/`; os CSVs da SSP-RS não são versionados.
 
 ---
 
@@ -1091,7 +1091,7 @@ O projeto avaliou o Qwen2.5-Coder 7B em Text-to-SQL sobre ocorrências policiais
 
 O zero-shot está alinhado com CodeLlama-7B no BIRD dev (23,73%) e 19,6 pp abaixo do Qwen no BIRD (42,6%). O few-shot fecha parte da diferença (+15,3 pp), concentrado em L5 (bairro) e L1 (filtro simples).
 
-A diferença entre as Regras e o LLM (55,4 pp) mede o custo da calibração manual, não falha do modelo. As Regras são piso determinístico calibrado nos 300 pares; o LLM é o uso cru do modelo.
+A diferença entre as Regras e o LLM (55,4 pp) mede o custo da calibração manual, não falha do modelo. As Regras são piso determinístico calibrado nos 300 pares; o LLM é uso cru do modelo.
 
 A análise de erros identificou 16 classificações e 7 achados. O padrão dominante é a ausência de unaccent+ILIKE (95 casos), seguida de projeção excessiva (70 casos) e do conceito de "crime" sem filtro de grupo (57 casos). O few-shot ensina o que está nos exemplos, não o que falta.
 
