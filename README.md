@@ -7,7 +7,7 @@
 
 **Aviso:** este é um projeto da disciplina, não uma dissertação.
 
-**Nota LLM-assisted:** este projeto foi construído em processo human-in-the-loop LLM-assisted (DeepSeek), com os alunos como curadores e validadores de todos os artefatos.
+**Nota LLM-assisted:** este projeto foi construído em processo human-in-the-loop LLM-assisted (DeepSeek e Google Gemini), com os alunos como curadores e validadores de todos os artefatos.
 
 ---
 
@@ -84,65 +84,70 @@ O trabalho entrega 5 contribuições:
 
 ---
 
-## Estrutura do repositório
+## Estrutura do repositório (50 arquivos versionados)
 
 ```
 IFPB_PROJETO_PLN/
-├── DOCUMENTACAO/                          # Documentação formal
-│   ├── TUTORIAL_INSTALACAO_EXECUCAO.md    # Tutorial de reprodução (v1.5)
-│   ├── README.md                          # Este arquivo
-│   └── RELATORIO.md                       # Relatório completo
+├── .gitignore                                           # Regras de exclusão do Git
+├── README.md                                            # Este arquivo (visão geral)
 │
-├── SCRIPTS/                               # Código Python
+├── DOCUMENTACAO/                                        # Documentação formal (2)
+│   ├── RELATORIO.md                                     # Relatório técnico completo
+│   └── TUTORIAL_INSTALACAO_EXECUCAO.md                  # Tutorial de reprodução (v1.5)
+│
+├── SCRIPTS/                                             # Código Python e notebook (10)
 │   ├── baseline_lote1_filtro_simples.py
 │   ├── baseline_lote2_filtro_temporal.py
 │   ├── baseline_lote3_agregacao.py
 │   ├── baseline_lote4_filtro_vitima.py
 │   ├── baseline_lote5_filtro_bairro.py
-│   ├── baseline.py                        # Orquestrador dos 5 lotes
-│   ├── avaliacao_llm.py                   # Avaliação zero-shot e few-shot
-│   ├── analise.py                         # Análise consolidada
-│   ├── validacao_resultados_cenarios.py   # Validação de integridade (214 checagens)
-│   └── inspecao_dados.ipynb               # Notebook exploratório (histórico)
+│   ├── baseline.py                                      # Orquestrador dos 5 lotes
+│   ├── avaliacao_llm.py                                 # Avaliação zero-shot e few-shot
+│   ├── analise.py                                       # Análise consolidada
+│   ├── validacao_resultados_cenarios.py                 # Validação de integridade (214 checagens)
+│   └── inspecao_dados.ipynb                             # Notebook exploratório (histórico)
 │
-├── TESTES/                                # Conjuntos de entrada
-│   ├── conjunto_teste_ssp_rs.csv          # 300 pares, 9 colunas, cp1252
-│   └── perguntas_ineditas.csv             # 5 pares do estudo de caso
+├── TESTES/                                              # Conjuntos de entrada (2)
+│   ├── conjunto_teste_ssp_rs.csv                        # 300 pares, 9 colunas, cp1252
+│   └── perguntas_ineditas.csv                           # 5 pares do estudo de caso
 │
-├── RESULTADOS/                            # Artefatos gerados pelo ciclo (24)
+├── RESULTADOS/                                          # Artefatos gerados pelo ciclo (24)
 │   ├── baseline_lote1.csv a baseline_lote5.csv
 │   ├── zero_shot.csv + zero_shot.log
 │   ├── few_shot.csv + few_shot.log
-│   ├── validacao_resultados.csv           # 150 checagens
+│   ├── validacao_resultados.csv                         # 150 checagens
 │   ├── analise_resumo.csv
 │   ├── analise_comparativo.csv
 │   ├── analise.md
 │   ├── ERROS_CLASSIFICADOS_GERADO.csv
 │   ├── ERROS_CLASSIFICADOS_REVISADO.csv
-│   └── PERGUNTAS_INEDITAS/                # 9 artefatos do estudo de caso
+│   └── PERGUNTAS_INEDITAS/                              # 9 artefatos do estudo de caso
 │       ├── baseline.csv, zero_shot.csv, few_shot.csv (+ logs)
-│       ├── validacao_resultados.csv       # 64 checagens
+│       ├── validacao_resultados.csv                     # 64 checagens
 │       ├── analise_estudo_caso.csv
 │       ├── ERROS_CLASSIFICADOS_INEDITAS_GERADO.csv
 │       └── ERROS_CLASSIFICADOS_INEDITAS_REVISADO.csv
 │
-├── DATASET/                               # Dados de origem
-│   └── dump-ocorrencias_ssp_rs_pln-202611181549.zip   # Dump do banco (fornecido)
+├── DATASET/                                             # Dados compactados (3)
+│   ├── dump-ocorrencias_ssp_rs_pln-202611181549.zip     # Dump do banco PostgreSQL
+│   ├── SPJ_DADOS_ABERTOS_OCORRENCIAS_JAN_DEZ_2025.zip   # CSV 2025 compactado
+│   └── SPJ_DADOS_ABERTOS_OCORRENCIAS_JAN_SET_2026.zip   # CSV 2026 compactado
 │
-└── TRABALHO_ESCRITO/                      # Artigo SBC (LaTeX)
-    ├── main.tex
-    ├── referencias.bib
-    ├── caption2.sty, sbc-template.sty, sbc.bst
-    └── figuras/diagrama_compacto.pdf
+└── TRABALHO_ESCRITO/                                    # Artigo SBC (7)
+    ├── artigo_text_to_sql_ssp_rs.pdf                    # Artigo compilado (PDF final)
+    ├── main.tex                                         # Fonte LaTeX principal
+    ├── referencias.bib                                  # Referências bibliográficas
+    ├── caption2.sty, sbc-template.sty, sbc.bst          # Estilo oficial SBC
+    └── figuras/diagrama_compacto.pdf                    # Diagrama vetorial da arquitetura
 ```
 
 **Notas sobre a estrutura:**
 
-- **`DOCUMENTACAO/`** concentra os 3 `.md` formais.
+- **`DOCUMENTACAO/`** concentra os 2 relatórios técnicos detalhados (`RELATORIO.md` e `TUTORIAL_INSTALACAO_EXECUCAO.md`).
 - **`RESULTADOS/PERGUNTAS_INEDITAS/`** é criada automaticamente pelos scripts na primeira execução do estudo de caso.
-- **`DATASET/`** contém apenas o dump. Os CSVs originais da SSP-RS (225 MB + 123 MB) não são versionados; devem ser baixados manualmente (ver seção "Download dos dados").
-- **`TRABALHO_ESCRITO/`** contém o artigo SBC em LaTeX. Para compilar, usar pdfLaTeX + BibTeX.
-- **Os scripts funcionam em qualquer caminho**, desde que a estrutura interna (SCRIPTS/, TESTES/, RESULTADOS/) seja mantida (ver TUTORIAL seção 6.2).
+- **`DATASET/`** contém o dump do PostgreSQL e os dois arquivos `.zip` compactados das ocorrências da SSP-RS. Os CSVs descompactados originais (225 MB + 123 MB) não são versionados por excederem o limite de 100 MB por arquivo do GitHub (ver seção "Download dos dados").
+- **`TRABALHO_ESCRITO/`** contém tanto o PDF compilado (`artigo_text_to_sql_ssp_rs.pdf`) quanto os fontes LaTeX no padrão SBC (compilar com pdfLaTeX + BibTeX).
+- **Os scripts funcionam em qualquer caminho**, desde que a estrutura interna (`SCRIPTS/`, `TESTES/`, `RESULTADOS/`) seja mantida (ver tutorial seção 6.2).
 
 ---
 
@@ -170,12 +175,11 @@ IFPB_PROJETO_PLN/
 ### Visão de alto nível
 
 1. **Instalar o ambiente** (PostgreSQL + Python + psycopg2 + Ollama + Qwen).
-2. **Baixar os CSVs da SSP-RS** (https://www.ssp.rs.gov.br/dados-abertos) e colocá-los em `DATASET/`.
+2. **Preparar os dados da SSP-RS** em `DATASET/` (descompactar os `.zip` fornecidos ou baixar da fonte oficial).
 3. **Restaurar o dump** (`DATASET/dump-ocorrencias_ssp_rs_pln-202611181549.zip`) no PostgreSQL.
-4. **Criar as pastas** `SCRIPTS/`, `TESTES/`, `RESULTADOS/`, `DOCUMENTACAO/`, `DATASET/`, `TRABALHO_ESCRITO/`.
-5. **Copiar os scripts e CSVs** para as pastas correspondentes.
-6. **Rodar os 8 comandos** na ordem obrigatória.
-7. **Ler e analisar os resultados** em `RESULTADOS/analise.md` ou nos CSVs.
+4. **Manter a estrutura de pastas** `SCRIPTS/`, `TESTES/`, `RESULTADOS/`, `DOCUMENTACAO/`, `DATASET/`, `TRABALHO_ESCRITO/`.
+5. **Rodar os 8 comandos** na ordem obrigatória.
+6. **Ler e analisar os resultados** em `RESULTADOS/analise.md` ou nos CSVs.
 
 **Tempo total:** ~50 min de execução + 30–60 min de setup.
 
@@ -209,7 +213,7 @@ ANÁLISE (só lê CSVs, sem banco):
 
 ## Download dos dados
 
-Os CSVs originais da SSP-RS **não são versionados neste repositório** (225 MB + 123 MB ultrapassam o limite do GitHub). Faça o download manual em:
+Os CSVs descompactados originais da SSP-RS **não são versionados neste repositório** (225 MB + 123 MB ultrapassam o limite do GitHub), mas suas versões compactadas encontram-se em `DATASET/` (`SPJ_DADOS_ABERTOS_OCORRENCIAS_JAN_DEZ_2025.zip` e `SPJ_DADOS_ABERTOS_OCORRENCIAS_JAN_SET_2026.zip`). Caso prefira baixar diretamente da fonte oficial, acesse:
 
 **https://www.ssp.rs.gov.br/dados-abertos**
 
@@ -231,10 +235,11 @@ E coloque em `DATASET/`:
 
 | Documento | O que tem |
 |---|---|
+| `README.md` | Visão geral do projeto e resumo dos resultados (este arquivo) |
 | `DOCUMENTACAO/TUTORIAL_INSTALACAO_EXECUCAO.md` (v1.5) | Reprodução do zero, com verificação a cada etapa, leitura e análise dos resultados |
-| `DOCUMENTACAO/README.md` | Este arquivo (visão geral do projeto) |
 | `DOCUMENTACAO/RELATORIO.md` (v1.5) | Relatório completo (metodologia, resultados, discussão, limitações, Apêndice A com a estrutura de funções dos scripts) |
-| `TRABALHO_ESCRITO/main.tex` + `referencias.bib` | Artigo SBC (6+1 páginas) |
+| `TRABALHO_ESCRITO/artigo_text_to_sql_ssp_rs.pdf` | Artigo científico formatado no padrão SBC (PDF final) |
+| `TRABALHO_ESCRITO/main.tex` + `referencias.bib` | Fontes LaTeX do artigo SBC |
 
 ---
 
@@ -275,8 +280,8 @@ A análise dos 176 pares que erraram em ambas as vias identificou **16 classific
 
 1. **Concentração do ganho:** 55 acertos few-shot concentram-se em L5 (27) e L1 (17) = 80%.
 2. **Mecanismo em L5:** zero-shot errava em 3 dimensões simultâneas.
-3. **Overcopy:** few-shot copia tiques dos exemplos (uppercase, projeção excessiva).
-4. **Under-example:** few-shot não ensina o que omite ("crime" sem filtro de grupo persiste em 57 casos).
+3. **Cópia rígida de padrões:** few-shot reproduz padrões literais dos exemplos (caixa alta, projeção excessiva).
+4. **Sub-exemplificação:** few-shot não ensina o que omite ("crime" sem filtro de grupo persiste em 57 casos).
 5. **Alucinação:** few-shot inventa "SÃO PAULO" (ID 251) e "CURIÚVA" (ID 255), em 2 casos confirmados.
 6. **Gabarito inconsistente em L4:** 30 dos 36 erros são ambiguidade do gabarito.
 7. **Corrupção de literal:** **6 casos** de textos deformados pelo few-shot (IDs 148, 149, 156, 176, 178, 180): `'LEÃOESO'` (148, 180), `'AMEA%C%C'` (149, 156, 178) e `'%LESÃO CORPORESCA%'` (176).
@@ -324,7 +329,7 @@ A análise dos 176 pares que erraram em ambas as vias identificou **16 classific
 1. Fine-tuning do modelo com os 300 pares.
 2. RAG sobre os 300 pares (buscar exemplos similares por similaridade).
 3. Estudo de ablação de k (few-shot com 3, 7, 10 exemplos).
-4. Comparação com 3B, 13B, 70B e modelos especializados em código.
+4. Comparação com outros modelos locais e arquiteturas especializadas em Text-to-SQL ou domínios específicos.
 5. Aplicação do pipeline a outros domínios.
 6. Aplicação a uma base com relatos em texto livre.
 7. Avaliação de legibilidade do SQL (não apenas execução).
