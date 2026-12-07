@@ -1,0 +1,177 @@
+id,classificacao,relato,confianca
+5,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+6,4i,sem unaccent e com = em vez de ILIKE,media
+8,4i,sem unaccent e com = em vez de ILIKE,media
+9,4i,sem unaccent e com = em vez de ILIKE,media
+10,4i,zero: sem unaccent e com = em vez de ILIKE; few: LIKE em vez de ILIKE,baixa
+11,4i,sem unaccent e com = em vez de ILIKE,media
+15,indeterminado,heuristica nao classificou,indeterminado
+16,indeterminado,heuristica nao classificou,indeterminado
+19,4i,sem unaccent e com = em vez de ILIKE,media
+21,4j,faltou ORDER BY,alta
+22,4h,LIKE em vez de ILIKE,alta
+23,4h,zero: LIKE em vez de ILIKE; few: faltou ORDER BY,baixa
+24,4i,zero: sem unaccent e com = em vez de ILIKE; few: faltou ORDER BY,baixa
+25,4i,zero: sem unaccent e com = em vez de ILIKE; few: faltou ORDER BY,baixa
+26,4i,zero: sem unaccent e com = em vez de ILIKE; few: faltou ORDER BY,baixa
+27,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+28,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+31,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+35,4h,zero: LIKE em vez de ILIKE; few: faltou ORDER BY,baixa
+36,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+39,4i,zero: sem unaccent e com = em vez de ILIKE; few: COUNT em pergunta de listagem,baixa
+41,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+42,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+43,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+44,4i,sem unaccent e com = em vez de ILIKE,alta
+45,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+46,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+47,4i,sem unaccent e com = em vez de ILIKE,media
+48,4i,zero: sem unaccent e com = em vez de ILIKE; few: COUNT em pergunta de listagem,baixa
+49,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+50,4i,sem unaccent e com = em vez de ILIKE,alta
+51,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+52,4f,zero: SELECT * em vez de colunas especificas; few: ORDER BY sem tiebreaker,baixa
+53,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+54,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+55,4i,zero: sem unaccent e com = em vez de ILIKE; few: ORDER BY sem tiebreaker,baixa
+56,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+57,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+59,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+60,4i,zero: sem unaccent e com = em vez de ILIKE; few: JOIN com vitima sem necessidade,baixa
+73,indeterminado,heuristica nao classificou,indeterminado
+75,indeterminado,heuristica nao classificou,indeterminado
+83,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+85,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+88,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+89,4g,COUNT em pergunta de listagem,alta
+90,4j,faltou ORDER BY,alta
+91,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+93,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+96,4f,SELECT * em vez de colunas especificas,alta
+97,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+100,4g,COUNT em pergunta de listagem,alta
+101,4f,SELECT * em vez de colunas especificas,alta
+102,4f,SELECT * em vez de colunas especificas,alta
+103,4f,SELECT * em vez de colunas especificas,alta
+104,4f,SELECT * em vez de colunas especificas,alta
+105,4f,SELECT * em vez de colunas especificas,alta
+106,4f,SELECT * em vez de colunas especificas,alta
+107,4f,SELECT * em vez de colunas especificas,media
+108,4f,SELECT * em vez de colunas especificas,alta
+109,4f,SELECT * em vez de colunas especificas,alta
+110,4f,SELECT * em vez de colunas especificas,media
+111,4f,SELECT * em vez de colunas especificas,alta
+112,4f,SELECT * em vez de colunas especificas,alta
+113,4f,SELECT * em vez de colunas especificas,alta
+114,4f,SELECT * em vez de colunas especificas,alta
+115,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+116,4f,SELECT * em vez de colunas especificas,alta
+117,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+118,4f,SELECT * em vez de colunas especificas,alta
+119,4i,zero: sem unaccent e com = em vez de ILIKE; few: SELECT * em vez de colunas especificas,baixa
+120,4f,SELECT * em vez de colunas especificas,alta
+125,4l,EXTRACT em vez de CASE WHEN,alta
+126,4l,EXTRACT em vez de CASE WHEN,alta
+128,4i,sem unaccent e com = em vez de ILIKE,media
+129,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+131,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+132,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+134,4i,sem unaccent e com = em vez de ILIKE,media
+135,4i,sem unaccent e com = em vez de ILIKE,media
+136,4i,sem unaccent e com = em vez de ILIKE,media
+140,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+142,4i,sem unaccent e com = em vez de ILIKE,media
+144,4i,sem unaccent e com = em vez de ILIKE,alta
+145,4i,zero: sem unaccent e com = em vez de ILIKE; few: JOIN com vitima sem necessidade,baixa
+146,4i,sem unaccent e com = em vez de ILIKE,media
+147,4i,sem unaccent e com = em vez de ILIKE,media
+148,4i,sem unaccent e com = em vez de ILIKE,media
+149,4i,zero: sem unaccent e com = em vez de ILIKE; few: literal corrompido pelo modelo,baixa
+150,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+153,4l,EXTRACT em vez de CASE WHEN,alta
+156,4i,zero: sem unaccent e com = em vez de ILIKE; few: literal corrompido pelo modelo,baixa
+157,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+162,4h,LIKE em vez de ILIKE,media
+163,4h,LIKE em vez de ILIKE,media
+164,4h,LIKE em vez de ILIKE,media
+168,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+170,4i,sem unaccent e com = em vez de ILIKE,media
+172,4j,ORDER BY sem tiebreaker,media
+173,4i,zero: sem unaccent e com = em vez de ILIKE; few: JOIN com vitima sem necessidade,baixa
+174,4i,sem unaccent e com = em vez de ILIKE,media
+175,4i,sem unaccent e com = em vez de ILIKE,media
+176,4h,LIKE em vez de ILIKE,media
+177,4i,sem unaccent e com = em vez de ILIKE,media
+178,4i,zero: sem unaccent e com = em vez de ILIKE; few: literal corrompido pelo modelo,baixa
+179,4i,sem unaccent e com = em vez de ILIKE,media
+180,4i,sem unaccent e com = em vez de ILIKE,media
+181,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+182,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+183,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+184,3,"gabarito inconsistente: ref projeta 7, gerado projeta 3",alta
+185,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+186,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+187,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+188,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+189,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+190,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+191,4i,sem unaccent e com = em vez de ILIKE,alta
+192,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+193,4i,sem unaccent e com = em vez de ILIKE,alta
+194,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+195,4i,sem unaccent e com = em vez de ILIKE,alta
+196,4i,sem unaccent e com = em vez de ILIKE,alta
+197,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+198,4i,sem unaccent e com = em vez de ILIKE,alta
+199,4i,"zero: sem unaccent e com = em vez de ILIKE; few: gabarito inconsistente: ref projeta 7, gerado projeta 3",baixa
+200,3,"zero: gabarito inconsistente: ref projeta 7, gerado projeta 3; few: sem unaccent e com = em vez de ILIKE",baixa
+201,4i,sem unaccent e com = em vez de ILIKE,alta
+202,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+205,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+206,indeterminado,heuristica nao classificou,indeterminado
+208,4i,sem unaccent e com = em vez de ILIKE,alta
+209,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+211,4l,EXTRACT em vez de CASE WHEN,media
+217,4i,sem unaccent e com = em vez de ILIKE,alta
+218,4l,EXTRACT em vez de CASE WHEN,media
+223,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+224,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+225,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+228,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+232,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+235,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+238,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+248,4i,sem unaccent e com = em vez de ILIKE,media
+249,4i,sem unaccent e com = em vez de ILIKE,media
+251,4i,zero: sem unaccent e com = em vez de ILIKE; few: alucinou municipio 'são paulo',baixa
+255,4i,sem unaccent e com = em vez de ILIKE,media
+261,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+263,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+265,4h,LIKE em vez de ILIKE,alta
+266,4h,LIKE em vez de ILIKE,alta
+267,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+269,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+271,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+273,4i,zero: sem unaccent e com = em vez de ILIKE; few: faltou ORDER BY,baixa
+275,4i,zero: sem unaccent e com = em vez de ILIKE; few: LIKE em vez de ILIKE,baixa
+276,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+277,4i,zero: sem unaccent e com = em vez de ILIKE; few: LIKE em vez de ILIKE,baixa
+278,4i,zero: sem unaccent e com = em vez de ILIKE; few: faltou ORDER BY,baixa
+279,4i,zero: sem unaccent e com = em vez de ILIKE; few: faltou ORDER BY,baixa
+280,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+281,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+282,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+283,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+284,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+285,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+286,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+287,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+289,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+292,4h,LIKE em vez de ILIKE,media
+293,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+295,4a,filtro 'crime' sem grupo_fato='CRIMES',alta
+297,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+298,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+299,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa
+300,4i,zero: sem unaccent e com = em vez de ILIKE; few: falta bairro IS NOT NULL,baixa

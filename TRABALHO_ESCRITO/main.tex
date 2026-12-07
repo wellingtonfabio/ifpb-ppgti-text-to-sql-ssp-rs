@@ -1,0 +1,206 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{graphicx,url}
+
+% ---- Tabelas ----
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+
+% ---- Ajuste fino de caption (mantendo fonte 10pt e margens do sbc-template) ----
+\captionsetup{skip=6pt}
+
+% ---- Símbolos de acerto/erro ----
+\usepackage{pifont}
+\newcommand{\certo}{\ding{51}}
+\newcommand{\errado}{\ding{55}}
+
+% ---- Referências ----
+\usepackage[numbers,square,sort&compress]{natbib}
+\bibliographystyle{plainnat}
+
+\sloppy
+
+% =============================================================
+% TÍTULO E AUTORES (Padrão SBC)
+% =============================================================
+\title{Perguntas em Portugu\^es, Respostas em SQL: Avalia\c{c}\~ao de um LLM Local sobre Ocorr\^encias Policiais}
+
+\author{Wellington F\'abio Oliveira e Silva\inst{1}, Fl\'avio Vinicius Zeferino de Farias\inst{1}}
+
+\address{Mestrado Profissional em Tecnologia da Informa\c{c}\~ao (PPGTI)\\
+Instituto Federal da Para\'iba (IFPB) -- Jo\~ao Pessoa, PB -- Brasil
+\email{wellington.fabio@academico.ifpb.edu.br}\\
+\footnotesize\texttt{vinicius.flavio@academico.ifpb.edu.br}}
+
+\begin{document}
+
+\maketitle
+
+% =============================================================
+% ABSTRACT / RESUMO
+% =============================================================
+\begin{abstract}
+This paper evaluates Qwen2.5-Coder 7B, running locally via Ollama, in translating Portuguese questions about SSP-RS police occurrences into correct PostgreSQL SQL queries. We built a test set of 300 question-SQL pairs across five categories and compared three approaches: a rule-based deterministic script, zero-shot, and few-shot. Results reached 93.7\% (rules), 23.0\% (zero-shot), and 38.3\% (few-shot), with gains concentrated in neighborhood and simple-filter categories. A case study with five novel questions showed complementary strengths between rules (pattern coverage, 1/5) and few-shot (semantic generalization, 1/5), while zero-shot scored 0/5. The work delivers a Portuguese test set, a reproducible protocol, and an error analysis with 16 categories.
+\end{abstract}
+
+\begin{resumo}
+Este trabalho avalia o modelo Qwen2.5-Coder 7B, executado localmente via Ollama, na tradu\c{c}\~ao de perguntas em portugu\^es sobre ocorr\^encias policiais da SSP-RS em consultas SQL corretas no PostgreSQL. Constru\'imos 300 pares pergunta-SQL, estratificados em cinco categorias, e comparamos tr\^es abordagens: script determin\'istico baseado em regras, zero-shot e few-shot. Os resultados foram 93,7\% (regras), 23,0\% (zero-shot) e 38,3\% (few-shot), com ganho concentrado em bairro e filtro simples. Um estudo de caso com cinco perguntas in\'editas mostrou compet\^encias complementares entre regras (cobertura de padr\~oes, 1/5) e few-shot (generaliza\c{c}\~ao sem\^antica, 1/5), enquanto o zero-shot zerou (0/5). O trabalho entrega conjunto de teste, protocolo reprodut\'ivel e an\'alise de erros em 16 classifica\c{c}\~oes.
+\end{resumo}
+
+% =============================================================
+% 1. INTRODUÇÃO
+% =============================================================
+\section{Introdu\c{c}\~ao}
+
+A disponibilidade de dados p\'ublicos em formato tabular cresceu nas \'ultimas d\'ecadas, mas o acesso efetivo a esses dados continua restrito a quem domina linguagens e t\'ecnicas de consulta. Em bancos relacionais, a extra\c{c}\~ao de informa\c{c}\~ao depende da escrita de SQL, habilidade concentrada em profissionais de tecnologia. Analistas de dom\'inio, gestores e pesquisadores que formulam as perguntas relevantes ficam dependentes de intermedi\'arios t\'ecnicos. No contexto de seguran\c{c}a p\'ublica, esse gargalo \'e sens\'ivel: perguntas como ``quantos furtos de ve\'iculo ocorreram em determinado munic\'ipio em janeiro de 2025?'' ou ``qual munic\'ipio concentra mais amea\c{c}as?'' s\~ao t\'ipicas da rotina de an\'alise e hoje dependem de um profissional de TI para serem respondidas. A relev\^ancia de o SQL gerado ser n\~ao apenas execut\'avel, mas leg\'ivel e revis\'avel por humano, \'e discutida por Gatterbauer~\cite{gatterbauer2026}. A necessidade de investiga\c{c}\~oes em portugu\^es e em dom\'inios reais \'e refor\c{c}ada pelo fato de que os benchmarks Spider~\cite{yu2018spider} e BIRD~\cite{li2023bird} foram constru\'idos em ingl\^es.
+
+O problema de pesquisa consiste em traduzir automaticamente perguntas em portugu\^es, formuladas por analistas sem dom\'inio de SQL, em consultas que recuperem o resultado correto no schema de ocorr\^encias policiais da Secretaria de Seguran\c{c}a P\'ublica do Rio Grande do Sul (SSP-RS). Como consultas sintaticamente distintas podem produzir respostas equivalentes, a avalia\c{c}\~ao adota Execution Accuracy, alinhada ao padr\~ao do Spider~\cite{yu2018spider} e ao cuidado metodol\'ogico de Finegan-Dollak et al.~\cite{finegan2018}. Duas quest\~oes orientam a investiga\c{c}\~ao: \textbf{QP1}) qual o desempenho geral de um LLM local de c\'odigo aberto nessa tarefa; e \textbf{QP2}) em quais categorias de pergunta o desempenho se degrada e por qu\^e.
+
+Para abordar esse problema, este trabalho avalia o Qwen2.5-Coder 7B (via Ollama) em zero-shot e few-shot contra um script determin\'istico baseado em regras, sobre um conjunto de teste em portugu\^es com 300 pares pergunta-SQL em cinco categorias (filtro simples, filtro temporal, agrega\c{c}\~ao, filtro por v\'itima e filtro por bairro). As contribui\c{c}\~oes s\~ao: (i) conjunto de teste em portugu\^es com SQL de refer\^encia validado por execu\c{c}\~ao; (ii) abordagem por regras como teto de compara\c{c}\~ao; (iii) an\'alise de erros com 16 classifica\c{c}\~oes; (iv) protocolo reprodut\'ivel com 214 checagens de integridade; e (v) estudo de caso com cinco perguntas in\'editas que evidencia a assimetria regras $\times$ LLM.
+% =============================================================
+% 2. TRABALHOS RELACIONADOS
+% =============================================================
+\section{Trabalhos Relacionados}
+Yu et al.~\cite{yu2018spider} consolidaram a avalia\c{c}\~ao por Execution Accuracy e o envio do schema no prompt. Li et al.~\cite{li2023bird} evidenciam queda de desempenho em schemas grandes e a predomin\^ancia do ingl\^es; ambos os benchmarks foram constru\'idos em ingl\^es e sobre bancos de dom\'inio geral. Finegan-Dollak et al.~\cite{finegan2018} mostram que a compara\c{c}\~ao textual de SQL gera falsos negativos e prop\~oem comparar os resultados executados em formato padronizado. Quanto \`as t\'ecnicas de gera\c{c}\~ao, Jivani et al.~\cite{jivani2025} demonstram que o aproveitamento de templates recorrentes em cargas rotuladas eleva a precis\~ao em consultas repetidas. Liu e Xu~\cite{liu2025} organizam os m\'etodos de Text-to-SQL em quatro paradigmas: regras, aprendizado de m\'aquina, modelos de linguagem pr\'e-treinados (PLMs) e LLMs. Gatterbauer~\cite{gatterbauer2026} destaca a import\^ancia do SQL leg\'ivel, enquanto Oliveira e Alves-Souza~\cite{oliveira2026} prop\~oem converter tabelas em texto para busca com RAG. J\'a Beskorovainyi~\cite{beskorovainyi2026} avalia modelos abertos de 7B em zero-shot no BIRD dev, reportando 42,6\% para o Qwen2.5-Coder-7B e 23,73\% para o CodeLlama-7B.
+
+Neste trabalho, adotamos a compara\c{c}\~ao padronizada dos resultados executados proposta por Finegan-Dollak et al.~\cite{finegan2018}, fundamentamos o uso de templates em Jivani et al.~\cite{jivani2025} e usamos a faixa de 7B reportada por Beskorovainyi~\cite{beskorovainyi2026} como refer\^encia comparativa. Diferente da convers\~ao de tabelas em texto com RAG~\cite{oliveira2026}, geramos SQL diretamente sobre o schema relacional. Nosso principal diferencial consiste em combinar tr\^es abordagens de dois paradigmas~\cite{liu2025} (script determin\'istico baseado em regras, zero-shot e few-shot por LLM) sobre uma base real em portugu\^es, com an\'alise de erros e estudo de caso emp\'irico da assimetria.
+
+% =============================================================
+% 3. METODOLOGIA
+% =============================================================
+\section{Metodologia}
+
+Para a base de dados do experimento, foram utilizados os dados abertos de ocorr\^encias policiais da SSP-RS~\cite{ssprs2026} (2025 e 2026 parcial), publicados em atendimento \`a Lei n.~15.610/2021~\cite{lei15610}. A escolha decorre de disponibilidade imediata, conformidade com a LGPD~\cite{lgpd2018} e viabilidade temporal. Os CSVs originais (encoding Latin-1, separador ``;'', at\'e 183 colunas) trazem as v\'itimas em triplas repetidas. A prepara\c{c}\~ao dos dados para banco de dados relacional resultou em duas tabelas: \texttt{ocorrencia} (1.354.884 linhas, 11 colunas, chave prim\'aria composta) e \texttt{vitima} (1.196.825 linhas, 6 colunas, chave estrangeira composta).
+
+Na constru\c{c}\~ao do conjunto de teste, foram elaborados 300 pares pergunta-SQL, em 60 pares por lote (cada lote \'e uma categoria de pergunta): filtro simples (L1), filtro temporal (L2), agrega\c{c}\~ao (L3), filtro por v\'itima (L4) e filtro por bairro (L5). Cada SQL de refer\^encia foi validado por execu\c{c}\~ao. A constru\c{c}\~ao seguiu processo \textit{human-in-the-loop} LLM-assisted, com o aluno como curador. A Tabela~\ref{tab:perguntas} ilustra pares do conjunto de teste, um por categoria.
+
+\begin{table}[ht]
+\centering
+\caption{Exemplos do conjunto de teste (um par por categoria).}
+\label{tab:perguntas}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash\ttfamily\scriptsize}Xc@{}}
+\toprule
+\textbf{L} & \textbf{Pergunta} & \textbf{SQL de refer\^encia} & \textbf{Res.} \\
+\midrule
+L1 & Quantas ocorr\^encias de amea\c{c}a foram registradas? & SELECT COUNT(*) FROM ocorrencia WHERE unaccent(tipo\_enquadramento) ILIKE unaccent('AMEACA'); & 188409 \\
+L2 & Quantas ocorr\^encias foram registradas em 2025? & SELECT COUNT(*) FROM ocorrencia WHERE data\_fato BETWEEN '2025-01-01' AND '2025-12-31'; & 787225 \\
+L3 & Quero saber quantas ocorr\^encias h\'a em cada tipo de crime & SELECT tipo\_enquadramento, COUNT(*) FROM ocorrencia WHERE unaccent(grupo\_fato) ILIKE unaccent('CRIMES') GROUP BY tipo\_enquadramento; & 281 \\
+L4 & Quais os 10 munic\'ipios com mais v\'itimas com 60 anos ou mais? & SELECT o.municipio\_fato, COUNT(*) AS total FROM vitima v JOIN ocorrencia o ON v.ano\_ocorrencia = o.ano\_ocorrencia AND v.sequencia\_ocorrencia = o.sequencia WHERE v.idade >= 60 GROUP BY o.municipio\_fato ORDER BY total DESC, o.municipio\_fato ASC LIMIT 10; & 10 \\
+L5 & Quais os 10 bairros de Porto Alegre com mais ocorr\^encias? & SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE unaccent(municipio\_fato) ILIKE unaccent('PORTO ALEGRE') AND bairro IS NOT NULL GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10; & 10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O conjunto inclui varia\c{c}\~ao lingu\'istica controlada, com aproximadamente 70 constru\c{c}\~oes em 6 eixos: formas de iniciar a pergunta (``Quantas...'', ``Quero saber...''), constru\c{c}\~oes sem imperativo (``Me diga...''), elementos deslocados para o in\'icio (``Em Porto Alegre, ...''), ordem sint\'atica invertida (``Nos munic\'ipios com `Porto' no nome, ...''), refer\^encias geogr\'aficas indiretas (``capital ga\'ucha'') e combina\c{c}\~ao de filtros (munic\'ipio + tipo + per\'iodo).
+
+Para o cen\'ario few-shot, foram selecionados 5 exemplos, um por lote, externos aos 300 pares. Al\'em disso, um estudo de caso com cinco perguntas in\'editas (uma por categoria) usa constru\c{c}\~oes ausentes no conjunto principal, para avaliar a generaliza\c{c}\~ao do modelo e da abordagem por regras.
+
+Quanto aos modelos e estrat\'egias avaliados, compararam-se tr\^es abordagens. A primeira \'e um script determin\'istico baseado em regras (doravante regras): um programa em Python que extrai par\^ametros por dicion\'arios e regras, monta SQL por templates e compara o resultado com o SQL de refer\^encia. Sem aprendizado, sem LLM. Suas regras foram escritas a partir dos 300 pares (teto otimista); apelidos de munic\'ipio n\~ao foram cadastrados, deixando esse caso como falha esperada.
+
+A segunda \'e o zero-shot: o modelo recebe o schema da base de dados anotado (tabelas, colunas e conven\c{c}\~oes) e a pergunta, sem exemplos. A terceira \'e o few-shot: o modelo recebe o mesmo schema, cinco exemplos resolvidos e a pergunta. Foi utilizado o Qwen2.5-Coder 7B~\cite{qwen2024} (7,6 bilh\~oes, Q4\_K\_M, digest \texttt{dae161e2...}), executado via Ollama 0.40.16 em GPU RTX 4060 Laptop (8~GB), com \texttt{temperature=0} e \texttt{num\_predict=512}. O $k=5$ \'e justificado por cobertura de categorias (1 exemplo por lote) e pela restri\c{c}\~ao de contexto do Ollama (4.096 tokens efetivos).
+
+Para a avalia\c{c}\~ao dos resultados, a m\'etrica principal \'e Execution Accuracy: compara o resultado da execu\c{c}\~ao do SQL gerado com o resultado do SQL de refer\^encia, n\~ao o texto da consulta. Consultas sintaticamente distintas que retornam o mesmo resultado contam como acerto. No conjunto de 300 pares, usa-se \texttt{int} (contagens), \texttt{multiset} (listagens sem ordem) e \texttt{ordenada} (rankings). O modo \texttt{float} (m\'edia com duas casas decimais) foi usado apenas em uma pergunta do estudo de caso na qual envolve m\'edia.
+
+Por fim, quanto \`a arquitetura experimental, a Figura~\ref{fig:arq} sintetiza o ciclo. O conjunto de 300 pares alimenta tr\^es implementa\c{c}\~oes por caminhos distintos: o script determin\'istico tem suas regras escritas a partir dos pares (seta forte), enquanto os dois LLMs nunca os viram (setas fracas). Cada implementa\c{c}\~ao produz um SQL gerado; os tr\^es SQLs e o SQL de refer\^encia s\~ao executados no mesmo PostgreSQL e comparados por Execution Accuracy. O few-shot recebe cinco exemplos externos aos 300.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\textwidth]{figuras/diagrama_compacto.pdf}
+\caption{Ciclo experimental. Script determinístico com regras a partir dos 300 pares; LLM n\~ao conhece os pares.}
+\label{fig:arq}
+\end{figure}
+
+% =============================================================
+% 4. RESULTADOS
+% =============================================================
+\section{Resultados}
+
+Quanto ao desempenho geral nos 300 pares, a Tabela~\ref{tab:resultados} apresenta os resultados por categoria. Regras atingem 281/300 (93,7\%), o zero-shot 69/300 (23,0\%) e o few-shot 115/300 (38,3\%). O few-shot melhora o zero-shot em 15,3~pp. A diferen\c{c}a entre regras e few-shot (55,4~pp) mede o custo da calibra\c{c}\~ao manual: as regras s\~ao teto otimista (calibradas nos 300 pares); o LLM \'e piso honesto (nunca viu nenhum par).
+
+O zero-shot de 23,0\% \'e pr\'oximo do CodeLlama-7B no BIRD dev (23,73\%) e 19,6~pp abaixo do mesmo Qwen no BIRD (42,6\%)~\cite{beskorovainyi2026}. A diferen\c{c}a \'e explicada por tr\^es fatores: conven\c{c}\~oes espec\'ificas do banco (\texttt{unaccent+ILIKE}, \texttt{bairro IS NOT NULL}), a l\'ingua portuguesa e a varia\c{c}\~ao de estilos de pergunta.
+
+\begin{table}[!ht]
+\centering
+\caption{Resultados por categoria (300 pares).}
+\label{tab:resultados}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Lote} & \textbf{Regras} & \textbf{Zero-shot} & \textbf{Few-shot} \\
+\midrule
+L1 -- filtro simples  & 56/60 (93,3\%) & 3/60 (5,0\%)   & 18/60 (30,0\%) \\
+L2 -- filtro temporal & 55/60 (91,7\%) & 26/60 (43,3\%) & 26/60 (43,3\%) \\
+L3 -- agrega\c{c}\~ao  & 60/60 (100\%)  & 19/60 (31,7\%) & 25/60 (41,7\%) \\
+L4 -- filtro v\'itima & 60/60 (100\%)  & 21/60 (35,0\%) & 19/60 (31,7\%) \\
+L5 -- filtro bairro  & 50/60 (83,3\%) & 0/60 (0,0\%)   & 27/60 (45,0\%) \\
+\midrule
+\textbf{Total} & \textbf{281/300 (93,7\%)} & \textbf{69/300 (23,0\%)} & \textbf{115/300 (38,3\%)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Estudo de caso: 5 perguntas in\'editas}
+
+A Tabela~\ref{tab:ineditas} avalia a generaliza\c{c}\~ao fora da amostra (\textit{out-of-distribution}). Regras e few-shot acertaram perguntas distintas (1/5 cada); o zero-shot zerou (0/5). As regras acertaram L5 (ranking previsto), mas sofreram a maior queda frente aos 300 pares ($-73,7$~pp, reten\c{c}\~ao de 21\%), compat\'ivel com sua calibra\c{c}\~ao na amostra. O few-shot acertou L1 (apelido ``capital ga\'ucha'' $\rightarrow$ Porto Alegre) e registrou a menor queda relativa ($-18,3$~pp), mas ainda perdeu quase metade da acur\'acia inicial (reten\c{c}\~ao de 52\%), evidenciando limita\c{c}\~ao na generaliza\c{c}\~ao sem\^antica. O zero-shot n\~ao disp\^os de cobertura de padr\~ao nem de generaliza\c{c}\~ao sem\^antica, zerando ($-23,0$~pp).
+
+\begin{table}[!ht]
+\centering
+\caption{Estudo de caso com 5 perguntas in\'editas. \certo{} = acertou; \errado{} = errou.}
+\label{tab:ineditas}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.55\textwidth}ccc@{}}
+\toprule
+\textbf{Pergunta} & \textbf{Regras} & \textbf{Zero-shot} & \textbf{Few-shot} \\
+\midrule
+1. Qual o volume de homic\'idios dolosos na capital ga\'ucha? (L1) & \errado & \errado & \certo \\
+2. Quantos furtos ocorreram na \'ultima semana de dezembro de 2025? (L2) & \errado & \errado & \errado \\
+3. Quais os tr\^es meses com maior n\'umero de roubos em 2025? (L3) & \errado & \errado & \errado \\
+4. Qual a idade m\'edia das v\'itimas de feminic\'idio? (L4) & \errado & \errado & \errado \\
+5. Quais os 10 bairros de Canoas com mais amea\c{c}as? (L5) & \certo & \errado & \errado \\
+\midrule
+\textbf{Total} & \textbf{1/5} & \textbf{0/5} & \textbf{1/5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An\'alise de erros e discuss\~ao}
+
+Cada abordagem apresenta um perfil pr\'oprio de acertos e falhas. As regras acertam 281 pares e erram 19, por apelido de munic\'ipio n\~ao cadastrado ou constru\c{c}\~ao sint\'atica n\~ao prevista. O zero-shot acerta 69 pares e erra 231, por desconhecer as conven\c{c}\~oes espec\'ificas do banco, gerando SQL sintaticamente v\'alido, mas com resultado divergente do esperado. O few-shot acerta 115 pares e erra 185: embora os exemplos orientem parte das conven\c{c}\~oes do schema, o modelo ainda falha diante de estruturas n\~ao exemplificadas ou ao reproduzir rigidamente padr\~oes do prompt (como caixa alta ou colunas extras). Nos 176 erros em comum entre as duas execu\c{c}\~oes do LLM, identificaram-se 16 classifica\c{c}\~oes (com sobreposi\c{c}\~ao) agrupadas em 7 achados: predominam falta de \texttt{unaccent} (95), proje\c{c}\~ao excessiva no \texttt{SELECT} (70) e omiss\~ao de \texttt{grupo\_fato='CRIMES'} (57), al\'em de munic\'ipios inventados (IDs 251, 255) e 6 literais deformados no \texttt{WHERE}.
+
+No estudo de caso (5 perguntas in\'editas), o mesmo padr\~ao se repete. As regras acertam apenas o molde j\'a conhecido de bairro (Q5) e erram as demais por falta de cobertura para apelidos e constru\c{c}\~oes sint\'aticas n\~ao previstas. O zero-shot falha em todas por desconhecer as conven\c{c}\~oes do schema sem demonstra\c{c}\~oes. J\'a o few-shot acerta o apelido geogr\'afico (Q1), mas erra as outras 4 por omitir conven\c{c}\~oes do banco e estruturas de consulta ausentes nos exemplos, deixando Q2, Q3 e Q4 sem acerto.
+
+Esses padr\~oes de erro respondem diretamente \`as quest\~oes de pesquisa. Quanto \`a \textbf{QP1}, o Qwen2.5-Coder 7B atinge 23,0\% em zero-shot e 38,3\% em few-shot, dentro da faixa reportada para modelos 7B (23,7\% a 42,6\%~\cite{beskorovainyi2026}). Quanto \`a \textbf{QP2}, o desempenho degrada de forma desigual entre as categorias: L5 (bairro) \'e o pior caso zero-shot (0,0\%), por exigir tr\^es conven\c{c}\~oes simult\^aneas (\texttt{unaccent+ILIKE}, \texttt{bairro IS NOT NULL} e ordena\c{c}\~ao), enquanto L2 (temporal) atinge 43,3\% em ambos, pois filtros de data seguem SQL padr\~ao. Assim, a escolha entre regras e LLM n\~ao \'e ``qual \'e melhor'', mas ``qual compet\^encia importa no contexto de uso'': para perguntas previs\'iveis, as regras s\~ao confi\'aveis; para varia\c{c}\~ao lingu\'istica, o few-shot tem vantagem.
+
+\subsection{Limita\c{c}\~oes}
+
+Apontam-se tr\^es limita\c{c}\~oes principais: (1) uso apenas de \textit{prompting} est\'atico, sem RAG (para recuperar exemplos e apelidos locais) ou \textit{fine-tuning} (para fixar conven\c{c}\~oes como \texttt{unaccent} e \texttt{grupo\_fato}); (2) escopo restrito dos dados tabulares da SSP-RS, sem campos em texto livre para minera\c{c}\~ao de relatos; e (3) avalia\c{c}\~ao restrita a um modelo compacto (7 bilh\~oes de par\^ametros) e a amostra explorat\'oria de cinco perguntas in\'editas.
+
+
+% =============================================================
+% 5. CONSIDERAÇÕES FINAIS
+% =============================================================
+\section{Considera\c{c}\~oes Finais e Trabalhos Futuros}
+
+Este estudo demonstrou a viabilidade de executar um LLM local de pesos abertos (Qwen2.5-Coder 7B) sobre ocorr\^encias da policiais em portugu\^es, preservando a soberania e a privacidade exigidas por dados sens\'iveis. Os experimentos mostraram que nenhuma abordagem isolada resolve a rotina anal\'itica: as regras garantem precis\~ao em demandas previs\'iveis, mas falham em varia\c{c}\~oes in\'editas; j\'a o LLM interpreta refer\^encias sem\^anticas abertas, por\'em carece de ader\^encia r\'igida ao schema. Essa complementaridade orienta sistemas reais na seguran\c{c}a p\'ublica e deixa como legado aberto os pares validados, o script determin\'istico e a taxonomia de erros.
+
+Como trabalhos futuros, pretendemos avaliar outros modelos locais, incluindo arquiteturas especializadas em Text-to-SQL ou dom\'inios espec\'ificos, integrar RAG (\textit{Retrieval-Augmented Generation}) para recuperar exemplos e apelidos locais, aplicar ajuste fino (\textit{fine-tuning}) em portugu\^es e combinar p\'os-processamento por regras com o LLM.
+
+Conforme o C\'odigo de Conduta da SBC, declara-se o uso auxiliar das ferramentas DeepSeek e Google Gemini (novembro/2026) no suporte \`a produ\c{c}\~ao redacional do texto, escrita e depura\c{c}\~ao de scripts e artefatos. Todo o material foi validado pelos autores, que assumem integral responsabilidade pelo conte\'udo, inclusive por eventuais imprecis\~oes ou pl\'agio.
+
+% =============================================================
+% REFERÊNCIAS
+% =============================================================
+\clearpage
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{2pt}
+\bibliography{referencias}
+
+\end{document}

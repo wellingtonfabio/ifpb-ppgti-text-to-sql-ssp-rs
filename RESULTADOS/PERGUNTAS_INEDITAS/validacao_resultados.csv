@@ -1,0 +1,65 @@
+conjunto;secao;descricao;ok;detalhe
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: existe;True;
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: header com 13 colunas na ordem;True;
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: tem registros;True;total=5
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: existe;True;
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: header com 13 colunas na ordem;True;
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: tem registros;True;total=5
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: existe;True;
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: header com 13 colunas na ordem;True;
+Estudo de caso (5 perguntas ineditas);A;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: tem registros;True;total=5
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: id valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: lote valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: categoria valida;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: cenario valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: acertou em True/False;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: status no enum;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: tempo_s numerico e dentro do limite;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: sql_esperado nao vazio;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: id valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: lote valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: categoria valida;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: cenario valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: acertou em True/False;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: status no enum;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: tempo_s numerico e dentro do limite;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: sql_esperado nao vazio;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: id valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: lote valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: categoria valida;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: cenario valido;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: acertou em True/False;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: status no enum;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: tempo_s numerico e dentro do limite;True;
+Estudo de caso (5 perguntas ineditas);B;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: sql_esperado nao vazio;True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: acertou == (status == ACERTO);True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: ACERTO tem sql_gerado;True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: IDs sem duplicata;True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: acertou == (status == ACERTO);True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: ACERTO tem sql_gerado;True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: IDs sem duplicata;True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: acertou == (status == ACERTO);True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: ACERTO tem sql_gerado;True;
+Estudo de caso (5 perguntas ineditas);C;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: IDs sem duplicata;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: todos os IDs existem no CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: lote bate com CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: categoria bate com CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: sql_esperado == sql_referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/baseline.csv: gabarito == resultado_esperado;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: todos os IDs existem no CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: lote bate com CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: categoria bate com CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: sql_esperado == sql_referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/zero_shot.csv: gabarito == resultado_esperado;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: todos os IDs existem no CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: lote bate com CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: categoria bate com CSV de referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: sql_esperado == sql_referencia;True;
+Estudo de caso (5 perguntas ineditas);D;RESULTADOS/PERGUNTAS_INEDITAS/few_shot.csv: gabarito == resultado_esperado;True;
+Estudo de caso (5 perguntas ineditas);E;baseline: cobre todos os IDs do CSV de referencia;True;5 IDs
+Estudo de caso (5 perguntas ineditas);E;baseline: nenhum ID inventado;True;
+Estudo de caso (5 perguntas ineditas);E;few_shot: cobre todos os IDs do CSV de referencia;True;5 IDs
+Estudo de caso (5 perguntas ineditas);E;few_shot: nenhum ID inventado;True;
+Estudo de caso (5 perguntas ineditas);E;zero_shot: cobre todos os IDs do CSV de referencia;True;5 IDs
+Estudo de caso (5 perguntas ineditas);E;zero_shot: nenhum ID inventado;True;
+Estudo de caso (5 perguntas ineditas);E;zero_shot e few_shot tem o mesmo conjunto de IDs;True;

@@ -1,0 +1,1989 @@
+
+=== Inicio/retomada. Cenario zero_shot ===
+Data: 2026-11-16 14:54:34
+Entrada: D:\Documents\IFPB_PROJETO_PLN\SCRIPTS\..\TESTES\conjunto_teste_ssp_rs.csv
+Saida:   D:\Documents\IFPB_PROJETO_PLN\SCRIPTS\..\RESULTADOS\zero_shot.csv
+Ja processados: 0. A processar: 300.
+
+--- ID 1 (status=ERRO) ---
+Pergunta: Quantas ocorrências de ameaça foram registradas?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça';
+Esperado: 188409
+Erro: (nenhum)
+
+--- ID 2 (status=ERRO) ---
+Pergunta: Qual o número de estelionatos registrados?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato';
+Esperado: 147454
+Erro: (nenhum)
+
+--- ID 3 (status=ERRO) ---
+Pergunta: Quantas ocorrências foram classificadas como "outros crimes"?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'outros crimes';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'outros crimes';
+Esperado: 85945
+Erro: (nenhum)
+
+--- ID 4 (status=ERRO) ---
+Pergunta: Quero saber quantas ocorrências de lesão corporal foram registradas
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal';
+Esperado: 75043
+Erro: (nenhum)
+
+--- ID 5 (status=ERRO) ---
+Pergunta: Quantos crimes constam na base?
+Resposta: SELECT COUNT(*) FROM ocorrencia
+SQL extraido: SELECT COUNT(*) FROM ocorrencia
+Esperado: 1268847
+Erro: (nenhum)
+
+--- ID 6 (status=ERRO) ---
+Pergunta: Me informe o total de contravenções registradas
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Contravenção';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Contravenção';
+Esperado: 86037
+Erro: (nenhum)
+
+--- ID 7 (status=ERRO) ---
+Pergunta: Em Porto Alegre, quantas ocorrências foram registradas?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Porto Alegre'
+Esperado: 230158
+Erro: (nenhum)
+
+--- ID 8 (status=ERRO) ---
+Pergunta: Qual a contagem de furtos registrados?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Furtos';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Furtos';
+Esperado: 194701
+Erro: (nenhum)
+
+--- ID 9 (status=ERRO) ---
+Pergunta: Gostaria de saber quantos roubos foram registrados
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Roubo';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Roubo';
+Esperado: 32561
+Erro: (nenhum)
+
+--- ID 10 (status=ERRO) ---
+Pergunta: Quantas lesões corporais há na base?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal';
+Esperado: 136623
+Erro: (nenhum)
+
+--- ID 11 (status=ERRO) ---
+Pergunta: Preciso da contagem de estelionatos
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato';
+Esperado: 184577
+Erro: (nenhum)
+
+--- ID 14 (status=ERRO) ---
+Pergunta: Quantos furtos simples ou qualificados foram registrados?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento IN ('Furto Simples', 'Furto Qualificado');
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento IN ('Furto Simples', 'Furto Qualificado');
+Esperado: 64277
+Erro: (nenhum)
+
+--- ID 15 (status=ERRO) ---
+Pergunta: Me diga quantas lesões corporais simples ou graves foram registradas
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento IN ('Lesão Corporal Simples', 'Lesão Corporal Grave');
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento IN ('Lesão Corporal Simples', 'Lesão Corporal Grave');
+Esperado: 75632
+Erro: (nenhum)
+
+--- ID 16 (status=ERRO) ---
+Pergunta: Em Porto Alegre ou Caxias do Sul, quantas ocorrências?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato IN ('Porto Alegre', 'Caxias do Sul')
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato IN ('Porto Alegre', 'Caxias do Sul')
+Esperado: 283690
+Erro: (nenhum)
+
+--- ID 17 (status=ERRO) ---
+Pergunta: Quantas ocorrências foram registradas em Canoas ou Pelotas?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato IN ('Canoas', 'Pelotas')
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato IN ('Canoas', 'Pelotas')
+Esperado: 88413
+Erro: (nenhum)
+
+--- ID 18 (status=ERRO) ---
+Pergunta: Quero saber o número de estelionatos registrados
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato';
+Esperado: 147454
+Erro: (nenhum)
+
+--- ID 19 (status=ERRO) ---
+Pergunta: Qual a quantidade de contravenções registradas?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Contravenção';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Contravenção';
+Esperado: 86037
+Erro: (nenhum)
+
+--- ID 20 (status=ERRO) ---
+Pergunta: Em Caxias do Sul, quantas ocorrências foram registradas?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul'
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul'
+Esperado: 53532
+Erro: (nenhum)
+
+--- ID 21 (status=ERRO) ---
+Pergunta: Quais os tipos de contravenção registrados?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia
+Esperado: linhas=14; multiset_sha256=eddc2d252899b6e343607d0ef6faf698fb51b638321533b54497baa9313abe0e
+Erro: (nenhum)
+
+--- ID 22 (status=ERRO) ---
+Pergunta: Liste os tipos de lesão corporal encontrados na base
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_enquadramento LIKE '%Lesão corporal%' ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_enquadramento LIKE '%Lesão corporal%' ORDER BY tipo_enquadramento ASC
+Esperado: linhas=8; multiset_sha256=5389bdb63c3f5ed8ff98db19b36de61409defa67d6d2453d65b9af14e1c5c6b6
+Erro: (nenhum)
+
+--- ID 23 (status=ERRO) ---
+Pergunta: Apresente os tipos de estelionato registrados
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_enquadramento LIKE '%estelionato%'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_enquadramento LIKE '%estelionato%'
+Esperado: linhas=3; multiset_sha256=95333db3e4eaffd0a5d5e5f92c7f7073e69eb91933cc5051b07444c61d240aef
+Erro: (nenhum)
+
+--- ID 24 (status=ERRO) ---
+Pergunta: Enumere os tipos de homicídio que existem na base
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_fato = 'Homicídio' ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_fato = 'Homicídio' ORDER BY tipo_enquadramento ASC
+Esperado: linhas=4; multiset_sha256=d4a1eb0bd5617832fd88ebb31ef524a47134741b888d40323e9a72356e09e3ad
+Erro: (nenhum)
+
+--- ID 25 (status=ERRO) ---
+Pergunta: Quais foram os tipos de furto registrados?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_fato = 'Furto'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_fato = 'Furto'
+Esperado: linhas=23; multiset_sha256=05762c1d35ae1e4a1166b969af80a2cd1ef1f9978529b086a7bf63ab6a37e806
+Erro: (nenhum)
+
+--- ID 26 (status=ERRO) ---
+Pergunta: Que tipos de roubo aparecem na base?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_fato = 'Roubo'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_fato = 'Roubo'
+Esperado: linhas=34; multiset_sha256=e4918aa1b352f04112780fb765e1833c14a36864718e9a3b595e5fd712fbb6a1
+Erro: (nenhum)
+
+--- ID 27 (status=ERRO) ---
+Pergunta: Que tipos de crime aconteceram em Boa Vista do Buricá?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Boa Vista do Buricá'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Boa Vista do Buricá'
+Esperado: linhas=61; multiset_sha256=ba20fd701bb4e1437313cc2ce40fff81bc0b3175c1d6de365e968162b52f424d
+Erro: (nenhum)
+
+--- ID 28 (status=ERRO) ---
+Pergunta: Relacione os tipos de crime existentes na base
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia ORDER BY tipo_enquadramento ASC
+Esperado: linhas=281; multiset_sha256=ac009a32315883444a739d3b7d93eadc117bb4e12057bb2bc66e4d896fa17638
+Erro: (nenhum)
+
+--- ID 29 (status=ERRO) ---
+Pergunta: Em quais municípios foram registradas ameaças?
+Resposta: SELECT DISTINCT municipio_fato FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça'
+SQL extraido: SELECT DISTINCT municipio_fato FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça'
+Esperado: linhas=497; multiset_sha256=6833cd7d900f76e0574f3304c84d33f73e05aa90b34ce516d24bdf76dec14954
+Erro: (nenhum)
+
+--- ID 30 (status=ERRO) ---
+Pergunta: Quais bairros de Porto Alegre tiveram ocorrências?
+Resposta: SELECT DISTINCT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre'
+Esperado: linhas=815; multiset_sha256=23dc214f9332a21c616d26c86c13453a2b6a193b14278be3d4648ef1fe1771ff
+Erro: (nenhum)
+
+--- ID 31 (status=ERRO) ---
+Pergunta: Me diga quais os tipos de crime registrados em Porto Alegre
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Porto Alegre'
+Esperado: linhas=244; multiset_sha256=cf239025c1e281efee92a20c4419080c345c95c9b7c4ee688db9d5a558112906
+Erro: (nenhum)
+
+--- ID 32 (status=ERRO) ---
+Pergunta: Quais os tipos de ocorrência registrados em Caxias do Sul?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul'
+Esperado: linhas=211; multiset_sha256=7754d916fc9da53b2c17813797c585cdd1628e350cfd29faba0b4abb8c4b3e8c
+Erro: (nenhum)
+
+--- ID 33 (status=ERRO) ---
+Pergunta: Liste os bairros de Boa Vista do Buricá com ocorrências
+Resposta: SELECT DISTINCT bairro FROM ocorrencia WHERE municipio_fato = 'Boa Vista do Buricá'
+SQL extraido: SELECT DISTINCT bairro FROM ocorrencia WHERE municipio_fato = 'Boa Vista do Buricá'
+Esperado: linhas=57; multiset_sha256=bab80858ba27505f1c807e501d8f863ea163967b8cc22a4a4022713f100de902
+Erro: (nenhum)
+
+--- ID 34 (status=ERRO) ---
+Pergunta: Quais os tipos de tráfico registrados na base?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_enquadramento LIKE '%tráfico%' ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_enquadramento LIKE '%tráfico%' ORDER BY tipo_enquadramento ASC
+Esperado: linhas=4; multiset_sha256=fc620710cf350bdad96e41e43152021ca92b30d0f0c3240e3b7b3ed7c54908d9
+Erro: (nenhum)
+
+--- ID 35 (status=ERRO) ---
+Pergunta: Apresente os tipos de injúria registrados
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_enquadramento LIKE '%injúria%' ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE tipo_enquadramento LIKE '%injúria%' ORDER BY tipo_enquadramento ASC
+Esperado: linhas=3; multiset_sha256=f7bcaefa8ddc9159990d6c72f67b932c1d3545db057fea5d9a341a39579a830f
+Erro: (nenhum)
+
+--- ID 36 (status=ERRO) ---
+Pergunta: Apresente todas as ocorrências de ameaça registradas
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça';
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça';
+Esperado: linhas=188409; multiset_sha256=fc92df4a420970ce3406ee77b2d76bb1f9e6810f6cbb45d6786eeec47a6a17a9
+Erro: (nenhum)
+
+--- ID 37 (status=ERRO) ---
+Pergunta: Quais os tipos de ocorrência registrados em Santa Maria?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Santa Maria'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Santa Maria'
+Esperado: linhas=205; multiset_sha256=4896cbcfe0139abf8b2e61bafbc37e95e6286e59e8358147dcbadbe579107baa
+Erro: (nenhum)
+
+--- ID 38 (status=ERRO) ---
+Pergunta: Liste os bairros de Caxias do Sul com ocorrências
+Resposta: SELECT DISTINCT bairro FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul'
+SQL extraido: SELECT DISTINCT bairro FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul'
+Esperado: linhas=1013; multiset_sha256=4293f9a23a633929083c70d73874737e098eff2488a91e1cffe6e87185697ae3
+Erro: (nenhum)
+
+--- ID 39 (status=ERRO) ---
+Pergunta: Detalhe os tipos de contravenção do grupo
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE grupo_fato = 'Contravenção' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE grupo_fato = 'Contravenção' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=14; multiset_sha256=eddc2d252899b6e343607d0ef6faf698fb51b638321533b54497baa9313abe0e
+Erro: (nenhum)
+
+--- ID 40 (status=ERRO) ---
+Pergunta: Em quais municípios há ocorrências de estelionato?
+Resposta: SELECT DISTINCT municipio_fato FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato'
+SQL extraido: SELECT DISTINCT municipio_fato FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato'
+Esperado: linhas=497; multiset_sha256=6833cd7d900f76e0574f3304c84d33f73e05aa90b34ce516d24bdf76dec14954
+Erro: (nenhum)
+
+--- ID 41 (status=ERRO) ---
+Pergunta: Mostre as 10 ocorrências de ameaça mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=d3880d7aa4a4e3e94188c2da85890b7d01c14ac985ddc68af564b3d5ad4c3a60
+Erro: (nenhum)
+
+--- ID 42 (status=ERRO) ---
+Pergunta: Quais são as 10 ocorrências mais recentes de Porto Alegre?
+Resposta: SELECT * FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=189433af2fc5a4286ea35b4bb0ee3b9b753dca60689c01565082f7a08ea9de40
+Erro: (nenhum)
+
+--- ID 43 (status=ERRO) ---
+Pergunta: Apresente as 10 primeiras ocorrências de Boa Vista do Buricá
+Resposta: SELECT * FROM ocorrencia WHERE municipio_fato = 'Boa Vista do Buricá' ORDER BY data_fato ASC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE municipio_fato = 'Boa Vista do Buricá' ORDER BY data_fato ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=30460dc05c97d51735b524b1b7fe14762b6dee2b86f55b3d80d6c7c6b21b5846
+Erro: (nenhum)
+
+--- ID 44 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências de furto mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Furto' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Furto' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=092333f9f86d59de480199b15b97640108f4d55f15f3c845a038675f0564e646
+Erro: (nenhum)
+
+--- ID 45 (status=ERRO) ---
+Pergunta: Relacione as 10 ocorrências de roubo mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Roubo' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Roubo' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=275ffe25f9f99ffc00ac0b3643e3a9b7fdc811faa25379c88ba5d5ddd8d8c22d
+Erro: (nenhum)
+
+--- ID 46 (status=ERRO) ---
+Pergunta: Quais foram as 10 primeiras ocorrências do grupo CRIMES?
+Resposta: SELECT * FROM ocorrencia WHERE grupo_fato = 'CRIMES' ORDER BY data_fato ASC, sequencia ASC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE grupo_fato = 'CRIMES' ORDER BY data_fato ASC, sequencia ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=c66d908dfc13300b7f2c2fb906e8be20f38eeabd7500ffb40c0fe6a66aa48e17
+Erro: (nenhum)
+
+--- ID 47 (status=ERRO) ---
+Pergunta: Em Boa Vista do Buricá, informe as 10 ocorrências com vítimas mais recentes
+Resposta: SELECT o.ano_ocorrencia, o.sequencia, o.data_fato, o.hora_fato, o.grupo_fato, o.tipo_enquadramento, o.tipo_fato, o.municipio_fato, o.local_fato, o.bairro, o.qtd_vitimas, v.idade, v.sexo, v.cor
+FROM ocorrencia o
+JOIN vitima v ON o.ano_ocorrencia = v.ano_ocorrencia AND o.sequencia = v.sequencia_ocorrencia
+WHERE o.municipio_fato = 'Boa Vista do Buricá'
+ORDER BY o.data_fato DESC, o.sequencia DESC
+LIMIT 10
+SQL extraido: SELECT o.ano_ocorrencia, o.sequencia, o.data_fato, o.hora_fato, o.grupo_fato, o.tipo_enquadramento, o.tipo_fato, o.municipio_fato, o.local_fato, o.bairro, o.qtd_vitimas, v.idade, v.sexo, v.cor
+FROM ocorrencia o
+JOIN vitima v ON o.ano_ocorrencia = v.ano_ocorrencia AND o.sequencia = v.sequencia_ocorrencia
+WHERE o.municipio_fato = 'Boa Vista do Buricá'
+ORDER BY o.data_fato DESC, o.sequencia DESC
+LIMIT 10
+Esperado: linhas=10; ordenada_sha256=208c8a721887f65131c5a5c42180319641dba40c6d3071ea751a74569974f3eb
+Erro: (nenhum)
+
+--- ID 48 (status=ERRO) ---
+Pergunta: Em Porto Alegre, mostre as 10 ocorrências com mais vítimas
+Resposta: SELECT o.ano_ocorrencia, o.sequencia, o.data_fato, o.hora_fato, o.grupo_fato, o.tipo_enquadramento, o.tipo_fato, o.municipio_fato, o.local_fato, o.bairro, o.qtd_vitimas
+FROM ocorrencia o
+WHERE o.municipio_fato = 'Porto Alegre'
+ORDER BY o.qtd_vitimas DESC, o.data_fato ASC
+LIMIT 10
+SQL extraido: SELECT o.ano_ocorrencia, o.sequencia, o.data_fato, o.hora_fato, o.grupo_fato, o.tipo_enquadramento, o.tipo_fato, o.municipio_fato, o.local_fato, o.bairro, o.qtd_vitimas
+FROM ocorrencia o
+WHERE o.municipio_fato = 'Porto Alegre'
+ORDER BY o.qtd_vitimas DESC, o.data_fato ASC
+LIMIT 10
+Esperado: linhas=10; ordenada_sha256=53ceff7c4d2a9bcc63b1f08fa60e398f48f97789ac9d9d1f42aa5062cc64de87
+Erro: (nenhum)
+
+--- ID 49 (status=ERRO) ---
+Pergunta: Enumere as 10 ocorrências de homicídio mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=6bdc8da5bdc6ca35d1284417aaff256f15669d4a32d4ed8a228cc49c88ea9098
+Erro: (nenhum)
+
+--- ID 50 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências de lesão corporal mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=28769b9d8d22d1d9d28e5310fad2ea22252bc2cbbaebd33159b6a320bdd22f0d
+Erro: (nenhum)
+
+--- ID 51 (status=ERRO) ---
+Pergunta: Mostre as 10 ocorrências de estelionato mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=cc1ccdd0493f185eb0b74e2a2a5dd685840d8cee14a52019968fac7a76ae5c83
+Erro: (nenhum)
+
+--- ID 52 (status=ERRO) ---
+Pergunta: Apresente as 10 primeiras contravenções registradas
+Resposta: SELECT * FROM ocorrencia ORDER BY data_fato ASC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia ORDER BY data_fato ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=4e747dd83dda10a993a58482ad0e0b1c6519c0be8263f08c974cf3154b307c36
+Erro: (nenhum)
+
+--- ID 53 (status=ERRO) ---
+Pergunta: Quais são as 10 ocorrências mais recentes de Caxias do Sul?
+Resposta: SELECT * FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=5f56929f4580e30a672060010b58a999771f6b2a0520eff1b52be982947aa141
+Erro: (nenhum)
+
+--- ID 54 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências mais recentes de Santa Maria
+Resposta: SELECT * FROM ocorrencia WHERE municipio_fato = 'Santa Maria' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE municipio_fato = 'Santa Maria' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=7eef1d9a1e3178143dc3f542033fa215c8bd0a4c9fa4afdffdcc873cfee9f624
+Erro: (nenhum)
+
+--- ID 55 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências de ameaça mais recentes em municípios com "Porto" no nome
+Resposta: SELECT o.ano_ocorrencia, o.sequencia, o.data_fato, o.municipio_fato, o.tipo_enquadramento, o.qtd_vitimas
+FROM ocorrencia o
+WHERE o.municipio_fato ILIKE '%Porto%'
+AND o.tipo_enquadramento = 'Ameaça'
+ORDER BY o.data_fato DESC
+LIMIT 10;
+SQL extraido: SELECT o.ano_ocorrencia, o.sequencia, o.data_fato, o.municipio_fato, o.tipo_enquadramento, o.qtd_vitimas
+FROM ocorrencia o
+WHERE o.municipio_fato ILIKE '%Porto%'
+AND o.tipo_enquadramento = 'Ameaça'
+ORDER BY o.data_fato DESC
+LIMIT 10;
+Esperado: linhas=10; ordenada_sha256=edd83a57838e91499060a081c0d591605de51ecc4d81987eeab655832696c383
+Erro: (nenhum)
+
+--- ID 56 (status=ERRO) ---
+Pergunta: Gostaria de ver as 10 ocorrências de lesão corporal exata mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal Exata' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal Exata' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=b7a8e70e564fdea7e987efa30c2734229402430fc7d1ffcf01a846dabdc66982
+Erro: (nenhum)
+
+--- ID 57 (status=ERRO) ---
+Pergunta: Quero as 10 ocorrências de ameaça mais antigas
+Resposta: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' ORDER BY data_fato ASC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' ORDER BY data_fato ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=477c65c2e0460342b52e6bcda13f63171f5958b63968c9e384e12e0d3c383ca1
+Erro: (nenhum)
+
+--- ID 59 (status=ERRO) ---
+Pergunta: Preciso das 10 ocorrências de estelionato mais recentes em Porto Alegre
+Resposta: SELECT * FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND tipo_enquadramento = 'Estelionato' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND tipo_enquadramento = 'Estelionato' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=dee0cb9965e08043864d89d91e8b85f6ce1c551b11ecea6311a2b9225374ec24
+Erro: (nenhum)
+
+--- ID 60 (status=ERRO) ---
+Pergunta: Quais são as 10 ocorrências de furto mais recentes em Canoas?
+Resposta: SELECT * FROM ocorrencia WHERE municipio_fato = 'Canoas' AND tipo_enquadramento = 'Furto' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE municipio_fato = 'Canoas' AND tipo_enquadramento = 'Furto' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=1009369be727740b18bffd96aced2b6aa523d8909c18000be924b51bbd908a42
+Erro: (nenhum)
+
+--- ID 73 (status=ERRO) ---
+Pergunta: Quantas ocorrências foram registradas no período da tarde?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE hora_fato BETWEEN '12:00:00' AND '18:00:00'
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE hora_fato BETWEEN '12:00:00' AND '18:00:00'
+Esperado: 490442
+Erro: (nenhum)
+
+--- ID 74 (status=ERRO) ---
+Pergunta: Quantas ocorrências foram registradas no período da noite?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE EXTRACT(HOUR FROM hora_fato) BETWEEN 20 AND 23;
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE EXTRACT(HOUR FROM hora_fato) BETWEEN 20 AND 23;
+Esperado: 357251
+Erro: (nenhum)
+
+--- ID 75 (status=ERRO) ---
+Pergunta: Quantas ocorrências à tarde foram registradas em 2026?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 AND hora_fato > '12:00:00'
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 AND hora_fato > '12:00:00'
+Esperado: 207413
+Erro: (nenhum)
+
+--- ID 76 (status=ERRO) ---
+Pergunta: Quantas ocorrências à noite foram registradas em 2025?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND hora_fato >= '22:00:00' AND hora_fato < '06:00:00';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND hora_fato >= '22:00:00' AND hora_fato < '06:00:00';
+Esperado: 207501
+Erro: (nenhum)
+
+--- ID 83 (status=ERRO) ---
+Pergunta: Quais os tipos de crime ocorridos em 1º de setembro de 2025?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 9 AND EXTRACT(DAY FROM data_fato) = 1 ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 9 AND EXTRACT(DAY FROM data_fato) = 1 ORDER BY tipo_enquadramento ASC
+Esperado: linhas=126; multiset_sha256=a9d2a097f882f7dabfc7a58f4d81d3af3990a92c98924ae74a7d2bb64f0b0a18
+Erro: (nenhum)
+
+--- ID 85 (status=ERRO) ---
+Pergunta: Quais os tipos de crime ocorridos no primeiro trimestre de 2025?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) BETWEEN 1 AND 3 ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) BETWEEN 1 AND 3 ORDER BY tipo_enquadramento ASC
+Esperado: linhas=258; multiset_sha256=80340de6a244ebe29445c6ccbd3bcf7458b38e9feb8ea21103baf87496f71596
+Erro: (nenhum)
+
+--- ID 88 (status=ERRO) ---
+Pergunta: Quais os tipos de crime ocorridos no primeiro trimestre de 2026?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 AND EXTRACT(MONTH FROM data_fato) BETWEEN 1 AND 3 ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 AND EXTRACT(MONTH FROM data_fato) BETWEEN 1 AND 3 ORDER BY tipo_enquadramento ASC
+Esperado: linhas=254; multiset_sha256=6782348556e797a53fa6a484e46216b8e47252685ffd8616c78e42c0cf9e756f
+Erro: (nenhum)
+
+--- ID 89 (status=ERRO) ---
+Pergunta: Quais horas do dia registraram ocorrências em 1º de setembro de 2025?
+Resposta: SELECT hora_fato FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 9 AND EXTRACT(DAY FROM data_fato) = 1 GROUP BY hora_fato ORDER BY COUNT(*) DESC, hora_fato ASC
+SQL extraido: SELECT hora_fato FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 9 AND EXTRACT(DAY FROM data_fato) = 1 GROUP BY hora_fato ORDER BY COUNT(*) DESC, hora_fato ASC
+Esperado: linhas=24; multiset_sha256=83f7fda7adcf2ae18b094334e4f5b31b21d185a793e95b44b8f8297281f8487c
+Erro: (nenhum)
+
+--- ID 90 (status=ERRO) ---
+Pergunta: Quais tipos de ocorrência foram registrados de manhã em 2025?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(HOUR FROM hora_fato) < 12
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(HOUR FROM hora_fato) < 12
+Esperado: linhas=270; multiset_sha256=cc3e7ed80d2b03e87355d50e9e72c2bd1e172829f4c645fbeedfa5c3a3f1df46
+Erro: (nenhum)
+
+--- ID 91 (status=ERRO) ---
+Pergunta: Quais os tipos de crime ocorridos à tarde em 2025?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(HOUR FROM hora_fato) >= 12 AND EXTRACT(HOUR FROM hora_fato) < 18
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(HOUR FROM hora_fato) >= 12 AND EXTRACT(HOUR FROM hora_fato) < 18
+Esperado: linhas=265; multiset_sha256=f7c2fe0cbfe375010c4a3d5ae25b3cc9594443ad959ca4980cbb447bfa86f26f
+Erro: (nenhum)
+
+--- ID 93 (status=ERRO) ---
+Pergunta: Quais os tipos de crime ocorridos de madrugada em 2025?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(HOUR FROM hora_fato) BETWEEN 0 AND 5 AND EXTRACT(YEAR FROM data_fato) = 2025 ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(HOUR FROM hora_fato) BETWEEN 0 AND 5 AND EXTRACT(YEAR FROM data_fato) = 2025 ORDER BY tipo_enquadramento ASC
+Esperado: linhas=219; multiset_sha256=c3ff3736b3f2beeb0ac573a713349e17ce4dde623614cc4926a849567544a78e
+Erro: (nenhum)
+
+--- ID 96 (status=ERRO) ---
+Pergunta: Apresente todas as ocorrências de 1º de setembro de 2025
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 9 AND EXTRACT(DAY FROM data_fato) = 1;
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 9 AND EXTRACT(DAY FROM data_fato) = 1;
+Esperado: linhas=2882; multiset_sha256=be39c53c8f3e5dc2871548aaa4f2f6e7a43b7191b474f3443f4919a12c09d401
+Erro: (nenhum)
+
+--- ID 97 (status=ERRO) ---
+Pergunta: Quais os tipos de crime ocorridos em março de 2026?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 AND EXTRACT(MONTH FROM data_fato) = 3 ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 AND EXTRACT(MONTH FROM data_fato) = 3 ORDER BY tipo_enquadramento ASC
+Esperado: linhas=224; multiset_sha256=02e01fff374bec15dc9871a8f36b6a3db8c3fc7ce22cb2fb4131b3a9db2c526c
+Erro: (nenhum)
+
+--- ID 100 (status=ERRO) ---
+Pergunta: Quais horas do dia registraram ocorrências em 2025?
+Resposta: SELECT hora_fato FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 GROUP BY hora_fato ORDER BY COUNT(*) DESC, hora_fato ASC
+SQL extraido: SELECT hora_fato FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 GROUP BY hora_fato ORDER BY COUNT(*) DESC, hora_fato ASC
+Esperado: linhas=24; multiset_sha256=83f7fda7adcf2ae18b094334e4f5b31b21d185a793e95b44b8f8297281f8487c
+Erro: (nenhum)
+
+--- ID 101 (status=ERRO) ---
+Pergunta: Mostre as 10 ocorrências mais recentes de 2025
+Resposta: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2025 ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2025 ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=4ed245d271930b5d90e6ac005707c65a329a7e0c88581e75e946f56b189116e4
+Erro: (nenhum)
+
+--- ID 102 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências mais antigas de 2026
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 ORDER BY data_fato ASC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 ORDER BY data_fato ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=b1691e39068602d1232a1ea26c11a404c1fefaa59ff116dcb5831287403e387c
+Erro: (nenhum)
+
+--- ID 103 (status=ERRO) ---
+Pergunta: Quais são as 10 ocorrências mais recentes de março de 2025?
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 3 ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 3 ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=26ec2036b7f23a76c198b4a5d60435193435550248560dbad8b3cb86803ad258
+Erro: (nenhum)
+
+--- ID 104 (status=ERRO) ---
+Pergunta: Apresente as 10 ocorrências mais recentes de 1º de setembro de 2025
+Resposta: SELECT * FROM ocorrencia WHERE data_fato = '2025-09-01' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE data_fato = '2025-09-01' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=b5269d6e21ee6f09e306d46a525aba79e01e95ffba85a89c42872e55e3072eea
+Erro: (nenhum)
+
+--- ID 105 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências de madrugada mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE hora_fato < '06:00:00' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE hora_fato < '06:00:00' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=712910d9f5c13f224a761c51455fac5df6090e1a14c8e4e5080dbbbdcd998265
+Erro: (nenhum)
+
+--- ID 106 (status=ERRO) ---
+Pergunta: Mostre as 10 ocorrências de manhã mais recentes em 2025
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND hora_fato < '12:00:00' ORDER BY data_fato DESC, hora_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND hora_fato < '12:00:00' ORDER BY data_fato DESC, hora_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=18c5ba3c0459030a56294a6f276fc7cb002d7b16866ca21f317423ff55607a85
+Erro: (nenhum)
+
+--- ID 107 (status=ERRO) ---
+Pergunta: Quais são as 10 ocorrências de tarde mais recentes em 2026?
+Resposta: SELECT ano_ocorrencia, sequencia, data_fato, hora_fato FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 AND hora_fato > '12:00:00' ORDER BY data_fato DESC, hora_fato DESC LIMIT 10
+SQL extraido: SELECT ano_ocorrencia, sequencia, data_fato, hora_fato FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 AND hora_fato > '12:00:00' ORDER BY data_fato DESC, hora_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=53af252a88eb61e0172900d2468da73780769e87620c977a67acae5d7f698b70
+Erro: (nenhum)
+
+--- ID 108 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências de noite mais recentes em 2025
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND hora_fato >= '22:00:00' ORDER BY data_fato DESC, hora_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND hora_fato >= '22:00:00' ORDER BY data_fato DESC, hora_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=cd8c4edb5baf9783ec5730a2c17e57928b01cdcc2adb08b33345861a251d668f
+Erro: (nenhum)
+
+--- ID 109 (status=ERRO) ---
+Pergunta: Mostre as 10 ocorrências mais recentes em quartas-feiras
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(DOW FROM data_fato) = 3 ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(DOW FROM data_fato) = 3 ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=a4eb6a20e9feff0168159f52c116bc324f4a3d0ef3bd00f9bf9f877d78582729
+Erro: (nenhum)
+
+--- ID 110 (status=ERRO) ---
+Pergunta: Quais são as 10 ocorrências mais recentes em fins de semana de 2025?
+Resposta: SELECT o.*
+FROM ocorrencia o
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2025 AND EXTRACT(DOW FROM o.data_fato) IN (5, 6)
+ORDER BY o.data_fato DESC, o.sequencia DESC
+LIMIT 10
+SQL extraido: SELECT o.*
+FROM ocorrencia o
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2025 AND EXTRACT(DOW FROM o.data_fato) IN (5, 6)
+ORDER BY o.data_fato DESC, o.sequencia DESC
+LIMIT 10
+Esperado: linhas=10; ordenada_sha256=2249f2156c163ab4f60e3d297091a3e43bab31978b0a9c7c5495b2e6f7f48af8
+Erro: (nenhum)
+
+--- ID 111 (status=ERRO) ---
+Pergunta: Apresente as 10 ocorrências mais recentes do primeiro trimestre de 2025
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) BETWEEN 1 AND 3 ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) BETWEEN 1 AND 3 ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=06833695765a052e96a78428f33f1f518880b090d1dd634ee6dd81a0f2922d96
+Erro: (nenhum)
+
+--- ID 112 (status=ERRO) ---
+Pergunta: Enumere as 10 ocorrências mais recentes de setembro de 2025
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 9 ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 9 ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=f9e16c186768b1df60335daba2ae1e0038d2447bdf12e2d58a0314c801c900a1
+Erro: (nenhum)
+
+--- ID 113 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências mais recentes a partir de outubro de 2025
+Resposta: SELECT * FROM ocorrencia WHERE data_fato >= '2025-10-01' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE data_fato >= '2025-10-01' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=a4eb6a20e9feff0168159f52c116bc324f4a3d0ef3bd00f9bf9f877d78582729
+Erro: (nenhum)
+
+--- ID 114 (status=ERRO) ---
+Pergunta: Mostre as 10 ocorrências mais recentes até março de 2025
+Resposta: SELECT * FROM ocorrencia WHERE data_fato <= '2025-03-31' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE data_fato <= '2025-03-31' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=06833695765a052e96a78428f33f1f518880b090d1dd634ee6dd81a0f2922d96
+Erro: (nenhum)
+
+--- ID 115 (status=ERRO) ---
+Pergunta: Em 2025, liste as 10 ocorrências de homicídio mais recentes
+Resposta: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2025 AND tipo_enquadramento = 'Homicídio' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2025 AND tipo_enquadramento = 'Homicídio' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=f70e2988706048c8a8ae4b5168d0d75ed0dcfb72c36888e48d6eb9e47f5d849a
+Erro: (nenhum)
+
+--- ID 116 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências mais antigas de 2025
+Resposta: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2025 ORDER BY data_fato ASC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2025 ORDER BY data_fato ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=b67401a9aeb783ae695e7e33f8be420b812c41b4d4b056a0926a62c3e2d2c195
+Erro: (nenhum)
+
+--- ID 117 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências de março de 2025 em Porto Alegre
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 3 AND municipio_fato = 'Porto Alegre' ORDER BY data_fato, sequencia ASC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(MONTH FROM data_fato) = 3 AND municipio_fato = 'Porto Alegre' ORDER BY data_fato, sequencia ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=495c9552c8bfe291e51e500443dd3ac0f2db9c2faa15fdc1c036ebe5aea6faae
+Erro: (nenhum)
+
+--- ID 118 (status=ERRO) ---
+Pergunta: Mostre as 10 ocorrências mais recentes de madrugada em 2025
+Resposta: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2025 AND hora_fato BETWEEN '00:00:00' AND '06:00:00' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2025 AND hora_fato BETWEEN '00:00:00' AND '06:00:00' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=d694b258f3ec1d43e32482529ce5210ac7c4ad62f878cb3412eee76a3cdb1fe5
+Erro: (nenhum)
+
+--- ID 119 (status=ERRO) ---
+Pergunta: Mostre as 10 ocorrências de furto mais recentes em 2026
+Resposta: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2026 AND tipo_enquadramento = 'Furto' ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE ano_ocorrencia = 2026 AND tipo_enquadramento = 'Furto' ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=092333f9f86d59de480199b15b97640108f4d55f15f3c845a038675f0564e646
+Erro: (nenhum)
+
+--- ID 120 (status=ERRO) ---
+Pergunta: Liste as 10 ocorrências mais recentes em quartas-feiras de 2025
+Resposta: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(DOW FROM data_fato) = 3 ORDER BY data_fato DESC LIMIT 10
+SQL extraido: SELECT * FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND EXTRACT(DOW FROM data_fato) = 3 ORDER BY data_fato DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=4ed245d271930b5d90e6ac005707c65a329a7e0c88581e75e946f56b189116e4
+Erro: (nenhum)
+
+--- ID 125 (status=ERRO) ---
+Pergunta: Como se distribuem as ocorrências por período do dia?
+Resposta: SELECT EXTRACT(HOUR FROM hora_fato) AS periodo, COUNT(*) AS total FROM ocorrencia GROUP BY periodo ORDER BY total DESC, periodo ASC
+SQL extraido: SELECT EXTRACT(HOUR FROM hora_fato) AS periodo, COUNT(*) AS total FROM ocorrencia GROUP BY periodo ORDER BY total DESC, periodo ASC
+Esperado: linhas=4; multiset_sha256=1cfe350e5b113fd65a00f2ae3f2ea75d318b1edc2351c196c11c64c4ff627879
+Erro: (nenhum)
+
+--- ID 126 (status=ERRO_SQL) ---
+Pergunta: Por período do dia em 2025, apresente o número de ocorrências
+Resposta: SELECT EXTRACT(HOUR FROM data_fato) AS periodo, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 GROUP BY periodo ORDER BY total DESC, periodo ASC
+SQL extraido: SELECT EXTRACT(HOUR FROM data_fato) AS periodo, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 GROUP BY periodo ORDER BY total DESC, periodo ASC
+Esperado: linhas=4; multiset_sha256=89be4c0defdffba51d91975e1b0da9ee4df1d48d1948114467c8b4c80afe39be
+Erro: PG 0A000: unit "hour" not supported for type date
+
+
+--- ID 128 (status=ERRO) ---
+Pergunta: Preciso da distribuição de ameaças por mês
+Resposta: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY mes ORDER BY total DESC, mes ASC
+SQL extraido: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY mes ORDER BY total DESC, mes ASC
+Esperado: linhas=12; multiset_sha256=232b417af78f83cbdafc2d64bb9298977f7a9f50af5cef443586a69e6b0afe7a
+Erro: (nenhum)
+
+--- ID 129 (status=ERRO) ---
+Pergunta: Quero saber quantas ocorrências há em cada tipo de crime
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=281; multiset_sha256=57bfd894cd62f80673d089927306a3baf15bcecdc2ed0343bed8d77cfb3763f6
+Erro: (nenhum)
+
+--- ID 131 (status=ERRO) ---
+Pergunta: Informe o número de ocorrências por tipo de crime em 2026
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2026 GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=274; multiset_sha256=6da8651b3ba9fa0360ecf7dd906e5044c60b9348141335eb21866013f0efdd99
+Erro: (nenhum)
+
+--- ID 132 (status=ERRO) ---
+Pergunta: Em Porto Alegre, relacione o total de ocorrências por tipo de crime
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=244; multiset_sha256=653f64d8e4a6bdf89c7a48c8bb5d289c3f18aa98d5e363874c24d2647011420b
+Erro: (nenhum)
+
+--- ID 134 (status=ERRO) ---
+Pergunta: Enumere a quantidade de furtos por tipo
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=23; multiset_sha256=3e18347f75025cc644539df2dc4ea685bdb76621e626769283fe1ec2349e6526
+Erro: (nenhum)
+
+--- ID 135 (status=ERRO) ---
+Pergunta: Quero a distribuição de lesões corporais por tipo
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=8; multiset_sha256=6ea28fcf3b4cbcbde57f08ff2a2c92682a4c0af3a7af97485d98a3548ae3ecbf
+Erro: (nenhum)
+
+--- ID 136 (status=ERRO) ---
+Pergunta: Os homicídios, agrupe por tipo de enquadramento
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_fato = 'Homicídio' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_fato = 'Homicídio' GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=4; multiset_sha256=cdd92f75b95d1ebc52f962fe87949d5f19361143ec5987c7a6308863b8f5f2a9
+Erro: (nenhum)
+
+--- ID 140 (status=ERRO) ---
+Pergunta: Apresente o número de crimes agrupado por município
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=497; multiset_sha256=0367065fadec41b3294601d74563ca315effe2b091a9659753868d89cf666109
+Erro: (nenhum)
+
+--- ID 141 (status=ERRO) ---
+Pergunta: Por município, liste a quantidade de ameaças
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=497; multiset_sha256=150ff5579fae0c095d395f5979bdfb75a8c667dea47b2b91cd1388460743f398
+Erro: (nenhum)
+
+--- ID 142 (status=ERRO) ---
+Pergunta: Faça um agrupamento de furtos por município
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=497; multiset_sha256=a9392568997f6196e8301d22a14697981f769c00d3b79d51e73e56ed1f849158
+Erro: (nenhum)
+
+--- ID 143 (status=ERRO) ---
+Pergunta: Me informe a distribuição de estelionatos por município
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=497; multiset_sha256=c729c3189694a97ea39186ee82bb15be1d475e86da369bbec2b1b8e25933d054
+Erro: (nenhum)
+
+--- ID 144 (status=ERRO) ---
+Pergunta: Quero saber quantas contravenções há em cada município
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Contravenção' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Contravenção' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=497; multiset_sha256=7c21b8a2ab3a5c1fddd0882ec97ee9a3c031269ef7371ede1b1bfd8c5c3fed66
+Erro: (nenhum)
+
+--- ID 145 (status=ERRO) ---
+Pergunta: Qual o total de lesões corporais em cada município?
+Resposta: SELECT municipio_fato, SUM(qtd_vitimas) AS total_lesoes_corporais
+FROM ocorrencia
+WHERE tipo_enquadramento = 'Lesão Corporal'
+GROUP BY municipio_fato
+ORDER BY total_lesoes_corporais DESC, municipio_fato ASC
+SQL extraido: SELECT municipio_fato, SUM(qtd_vitimas) AS total_lesoes_corporais
+FROM ocorrencia
+WHERE tipo_enquadramento = 'Lesão Corporal'
+GROUP BY municipio_fato
+ORDER BY total_lesoes_corporais DESC, municipio_fato ASC
+Esperado: linhas=497; multiset_sha256=910aadb74a9392bfdacb97578024a963f4af23faf8574f9da092750cde1e133b
+Erro: (nenhum)
+
+--- ID 146 (status=ERRO) ---
+Pergunta: Preciso do número de homicídios por município
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=408; multiset_sha256=c9d343b318a077c5af508a216a9ba50e0b336185bf59baefd2e2e556c3e27569
+Erro: (nenhum)
+
+--- ID 147 (status=ERRO) ---
+Pergunta: Relacione o total de furtos por mês
+Resposta: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total_furtos FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY mes ORDER BY total_furtos DESC, mes ASC
+SQL extraido: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total_furtos FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY mes ORDER BY total_furtos DESC, mes ASC
+Esperado: linhas=12; multiset_sha256=72eabea01034a937626e768ae384a1e66e3960352e542d1c9bec10a33fb560ea
+Erro: (nenhum)
+
+--- ID 148 (status=ERRO) ---
+Pergunta: Gostaria de ver a contagem de lesões corporais por mês
+Resposta: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal' GROUP BY mes ORDER BY total DESC, mes ASC
+SQL extraido: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal' GROUP BY mes ORDER BY total DESC, mes ASC
+Esperado: linhas=12; multiset_sha256=e47e6b24dae67a53309bf8b9f4785c2cb97c6ed536d33a23bf751837a219eaba
+Erro: (nenhum)
+
+--- ID 149 (status=ERRO) ---
+Pergunta: Enumere a quantidade de ameaças por dia da semana
+Resposta: SELECT EXTRACT(DOW FROM data_fato) AS dia_semana, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY dia_semana ORDER BY total DESC, dia_semana ASC
+SQL extraido: SELECT EXTRACT(DOW FROM data_fato) AS dia_semana, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY dia_semana ORDER BY total DESC, dia_semana ASC
+Esperado: linhas=7; multiset_sha256=f4dddd5eb0b05f2e42980f4d0f60f3e5158b31f2e5135b6fdeb9ba6e92a99476
+Erro: (nenhum)
+
+--- ID 150 (status=ERRO) ---
+Pergunta: Por ano e mês, quantos crimes ocorrem?
+Resposta: SELECT EXTRACT(YEAR FROM data_fato) AS ano, EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia GROUP BY ano, mes ORDER BY total DESC, ano ASC, mes ASC
+SQL extraido: SELECT EXTRACT(YEAR FROM data_fato) AS ano, EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia GROUP BY ano, mes ORDER BY total DESC, ano ASC, mes ASC
+Esperado: linhas=21; multiset_sha256=8f8584d21d65cc677083c54f2e97b47c07df035009530d8afe338a6925e5fd58
+Erro: (nenhum)
+
+--- ID 153 (status=ERRO) ---
+Pergunta: Mostre os 3 períodos do dia que lideram em ocorrências
+Resposta: SELECT EXTRACT(HOUR FROM hora_fato) AS periodo, COUNT(*) AS total FROM ocorrencia GROUP BY periodo ORDER BY total DESC, periodo ASC LIMIT 3
+SQL extraido: SELECT EXTRACT(HOUR FROM hora_fato) AS periodo, COUNT(*) AS total FROM ocorrencia GROUP BY periodo ORDER BY total DESC, periodo ASC LIMIT 3
+Esperado: linhas=3; ordenada_sha256=09210d85574a695137a6c123ce4f242b10b06c53f834d65c101fe1638df77052
+Erro: (nenhum)
+
+--- ID 156 (status=ERRO) ---
+Pergunta: Enumere os 10 meses mais comuns em ameaças
+Resposta: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY mes ORDER BY total DESC, mes ASC LIMIT 10
+SQL extraido: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY mes ORDER BY total DESC, mes ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=c839f91efdcde83b6cdc95abd0125ca17525a1a85c66f5e0eca5a29b8281efc3
+Erro: (nenhum)
+
+--- ID 157 (status=ERRO) ---
+Pergunta: Relacione os 10 tipos de crime com maior número de ocorrências
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=63ec494e9ef9e8d531e35daed684786e948cb0a57ee0bb1b83d4dd241a205218
+Erro: (nenhum)
+
+--- ID 160 (status=ERRO) ---
+Pergunta: Em Porto Alegre, me diga quais são os 10 tipos de ocorrência mais frequentes
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=434345785fa2e2a67dd78b27d2371cef1c6bb298726b769462697a8b418d8e49
+Erro: (nenhum)
+
+--- ID 161 (status=ERRO) ---
+Pergunta: Ordene os tipos do grupo CRIMES e mostre os 10 com mais ocorrências
+Resposta: SELECT tipo_fato, COUNT(*) AS total FROM ocorrencia WHERE grupo_fato = 'CRIMES' GROUP BY tipo_fato ORDER BY total DESC, tipo_fato ASC LIMIT 10
+SQL extraido: SELECT tipo_fato, COUNT(*) AS total FROM ocorrencia WHERE grupo_fato = 'CRIMES' GROUP BY tipo_fato ORDER BY total DESC, tipo_fato ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=63ec494e9ef9e8d531e35daed684786e948cb0a57ee0bb1b83d4dd241a205218
+Erro: (nenhum)
+
+--- ID 162 (status=ERRO) ---
+Pergunta: Gostaria de ver os 10 tipos de furto com maior volume de ocorrências
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento LIKE 'Furto%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento LIKE 'Furto%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=8c8cff9f911cd87bfe974be41b6e13a33644b58f049e797b5347e886678bf610
+Erro: (nenhum)
+
+--- ID 163 (status=ERRO) ---
+Pergunta: Quais os 5 tipos de lesão corporal mais frequentes?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento LIKE '%Lesão corporal%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento LIKE '%Lesão corporal%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=1025f36eb129b87c09bcb42095df10185041976ea7b4955836c8a4243fa31fe1
+Erro: (nenhum)
+
+--- ID 164 (status=ERRO) ---
+Pergunta: Preciso dos 3 tipos de homicídio com mais ocorrências
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento LIKE '%homicídio%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 3
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento LIKE '%homicídio%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 3
+Esperado: linhas=3; ordenada_sha256=5839340676ba81b7fbe739e8511e554bf891b2037b313888fec387819e0d08c5
+Erro: (nenhum)
+
+--- ID 168 (status=ERRO) ---
+Pergunta: Quero ver os 10 municípios mais comuns em crimes
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC LIMIT 10
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=452629c2e3af5da00be82118f9bca08d2d6bcdaf596982e7ba1389dc0d2eb2d4
+Erro: (nenhum)
+
+--- ID 169 (status=ERRO) ---
+Pergunta: Relacione os 10 municípios com maior número de ameaças
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=96ba3fecb83bc68b4b0321784ffa6ae45fdfed9063e12ee2c1c8a40257be870b
+Erro: (nenhum)
+
+--- ID 170 (status=ERRO) ---
+Pergunta: Em ordem decrescente, faça um ranking dos 10 municípios com mais furtos
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=a19aba66e5a1baba5d7bf9892640f2aae27b606147f2e499e1143457eef57edf
+Erro: (nenhum)
+
+--- ID 171 (status=ERRO) ---
+Pergunta: Informe os 10 municípios com maior contagem de estelionatos
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato' GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Estelionato' GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=812485c0862b7dc2fbaf75ec3692952a1cbca9787f66f50eaa84667eb2dde39d
+Erro: (nenhum)
+
+--- ID 172 (status=ERRO) ---
+Pergunta: Me diga quais são os 10 municípios com mais contravenções
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=e2e0de9e6f6b396cbf5fa1b922a9490ee1e7379b6edc0820188bfc0bf11899d0
+Erro: (nenhum)
+
+--- ID 173 (status=ERRO) ---
+Pergunta: Ordene os municípios e mostre os 10 com mais lesões corporais
+Resposta: SELECT municipio_fato, SUM(qtd_vitimas) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC LIMIT 10
+SQL extraido: SELECT municipio_fato, SUM(qtd_vitimas) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Lesão Corporal' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=91989e42c650dc1e45c76efae2564980294078587f0f527dcd07107c85ef1a66
+Erro: (nenhum)
+
+--- ID 174 (status=ERRO) ---
+Pergunta: Preciso do ranking dos 10 municípios com maior volume de homicídios
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio' GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio' GROUP BY municipio_fato ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=253768c12e164643085780d66f351558f44dcd468a85bd99329784e1c525b63e
+Erro: (nenhum)
+
+--- ID 175 (status=ERRO) ---
+Pergunta: Quais os 5 municípios com mais homicídios em 2025?
+Resposta: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND tipo_enquadramento = 'Homicídio' GROUP BY municipio_fato ORDER BY total DESC LIMIT 5
+SQL extraido: SELECT municipio_fato, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND tipo_enquadramento = 'Homicídio' GROUP BY municipio_fato ORDER BY total DESC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=2766b5e51a72dbb3559ccc3e9e5ac8a78aea15693a691e3b0583484057b51d55
+Erro: (nenhum)
+
+--- ID 176 (status=ERRO) ---
+Pergunta: Em 2025, liste os 5 tipos com mais lesões corporais
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND tipo_enquadramento LIKE '%Lesão corporal%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND tipo_enquadramento LIKE '%Lesão corporal%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=05696cb55a59c2bf4990460ea70e1589f8a309ef8a164b129353d04f1c9c2b27
+Erro: (nenhum)
+
+--- ID 177 (status=ERRO) ---
+Pergunta: Em Porto Alegre, quais os 10 furtos mais frequentes?
+Resposta: SELECT o.ano_ocorrencia, o.sequencia, o.data_fato, o.hora_fato, o.grupo_fato, o.tipo_enquadramento, o.tipo_fato, o.municipio_fato, o.local_fato, o.bairro, o.qtd_vitimas
+FROM ocorrencia o
+WHERE o.municipio_fato = 'Porto Alegre' AND o.tipo_enquadramento = 'Furto'
+ORDER BY o.qtd_vitimas DESC, o.data_fato ASC
+LIMIT 10
+SQL extraido: SELECT o.ano_ocorrencia, o.sequencia, o.data_fato, o.hora_fato, o.grupo_fato, o.tipo_enquadramento, o.tipo_fato, o.municipio_fato, o.local_fato, o.bairro, o.qtd_vitimas
+FROM ocorrencia o
+WHERE o.municipio_fato = 'Porto Alegre' AND o.tipo_enquadramento = 'Furto'
+ORDER BY o.qtd_vitimas DESC, o.data_fato ASC
+LIMIT 10
+Esperado: linhas=10; ordenada_sha256=d25e0e739d748a33eb26250a79a24397b6f68ba686abab845c659f77ecf12787
+Erro: (nenhum)
+
+--- ID 178 (status=ERRO) ---
+Pergunta: Quero o ranking dos 5 dias da semana mais comuns em ameaças
+Resposta: SELECT EXTRACT(DOW FROM data_fato) AS dia_semana, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY dia_semana ORDER BY total DESC, dia_semana ASC LIMIT 5
+SQL extraido: SELECT EXTRACT(DOW FROM data_fato) AS dia_semana, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Ameaça' GROUP BY dia_semana ORDER BY total DESC, dia_semana ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=2cca46996832d1157f3cb4391d466c83a87ef40e79054183d982deb331752954
+Erro: (nenhum)
+
+--- ID 179 (status=ERRO) ---
+Pergunta: Quais meses concentram mais furtos? Liste os 5 primeiros
+Resposta: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY mes ORDER BY total DESC, mes ASC LIMIT 5
+SQL extraido: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Furto' GROUP BY mes ORDER BY total DESC, mes ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=83703acd41efb8149a08370e77b640e7cbf30358a940ead69e6a99bf781cf326
+Erro: (nenhum)
+
+--- ID 180 (status=ERRO) ---
+Pergunta: Enumere os 5 meses mais comuns em lesões corporais
+Resposta: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total
+FROM ocorrencia
+WHERE tipo_enquadramento = 'Lesão Corporal'
+GROUP BY mes
+ORDER BY total DESC, mes ASC
+LIMIT 5
+SQL extraido: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total
+FROM ocorrencia
+WHERE tipo_enquadramento = 'Lesão Corporal'
+GROUP BY mes
+ORDER BY total DESC, mes ASC
+LIMIT 5
+Esperado: linhas=5; ordenada_sha256=4c73bfe340e09b6931f846a3654d4eb9963c77a0568b8f9d72baaf617c84b894
+Erro: (nenhum)
+
+--- ID 181 (status=ERRO) ---
+Pergunta: Liste as vítimas do sexo feminino em Porto Alegre
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino' AND o.municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino' AND o.municipio_fato = 'Porto Alegre'
+Esperado: linhas=109637; multiset_sha256=ea0ab8c871e4d510a1a7e0f9d8d7fbd1047d420508e9cf5a89fcfabefe043ce9
+Erro: (nenhum)
+
+--- ID 182 (status=ERRO) ---
+Pergunta: Mostre as vítimas do sexo masculino em Canoas
+Resposta: SELECT COUNT(*) FROM vitima AS v JOIN ocorrencia AS o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia WHERE v.sexo = 'Masculino' AND o.municipio_fato = 'Canoas'
+SQL extraido: SELECT COUNT(*) FROM vitima AS v JOIN ocorrencia AS o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia WHERE v.sexo = 'Masculino' AND o.municipio_fato = 'Canoas'
+Esperado: linhas=20836; multiset_sha256=47f9fe38aeebe8199c8eb66054861898d93abffdccb3d39d53eab713312773d9
+Erro: (nenhum)
+
+--- ID 183 (status=ERRO) ---
+Pergunta: Quais as vítimas com cor Parda em Santa Maria?
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.cor = 'Parda' AND o.municipio_fato = 'Santa Maria'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.cor = 'Parda' AND o.municipio_fato = 'Santa Maria'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=2112; multiset_sha256=03977c6f399c1656e6b0c8a062967b6d034305f26d1b855f9ca7a19944185861
+Erro: (nenhum)
+
+--- ID 184 (status=ERRO) ---
+Pergunta: Liste as vítimas com cor Preta em Pelotas
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE unaccent(v.cor) ILIKE unaccent('Preta')
+AND o.municipio_fato = 'Pelotas'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE unaccent(v.cor) ILIKE unaccent('Preta')
+AND o.municipio_fato = 'Pelotas'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=3232; multiset_sha256=7cf098881eb3294191230fa4d7a6d80db15e7688608618cb941d86dde31390c7
+Erro: (nenhum)
+
+--- ID 185 (status=ERRO) ---
+Pergunta: Apresente as vítimas com idade entre 0 e 17 em Caxias do Sul
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade BETWEEN 0 AND 17
+AND o.municipio_fato = 'Caxias do Sul'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade BETWEEN 0 AND 17
+AND o.municipio_fato = 'Caxias do Sul'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=2976; multiset_sha256=7431ed8dbf69ec8e1847c399e640ae5e6a515cb908ab528c772586284993ec37
+Erro: (nenhum)
+
+--- ID 186 (status=ERRO) ---
+Pergunta: Me diga as vítimas com 60 anos ou mais em Gravataí
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade >= 60 AND o.municipio_fato = 'Gravataí'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade >= 60 AND o.municipio_fato = 'Gravataí'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=4490; multiset_sha256=e2e343a7b5fad1acfe1adb0838fbbdd3d77381575d63723bee83ed9678ad03b3
+Erro: (nenhum)
+
+--- ID 187 (status=ERRO_SQL) ---
+Pergunta: Liste as vítimas do sexo feminino com cor Branca em Viamão
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino' AND v.cor = 'Branca' AND o.municipio_fato = 'Viamão'
+ORDER BY v.idade DESC, v.sequencia ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino' AND v.cor = 'Branca' AND o.municipio_fato = 'Viamão'
+ORDER BY v.idade DESC, v.sequencia ASC;
+Esperado: linhas=7365; multiset_sha256=e8ff5f6493903c902a8300e207d1aa0481f359e1e3a6af44d727401aa29fcf67
+Erro: PG 42703: column v.sequencia does not exist
+LINE 5: ORDER BY v.idade DESC, v.sequencia ASC;
+                               ^
+HINT:  Perhaps you meant to reference the column "o.sequencia".
+
+
+--- ID 188 (status=ERRO) ---
+Pergunta: Mostre as vítimas do sexo masculino com cor Parda em Novo Hamburgo
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Masculino' AND v.cor = 'Parda' AND o.municipio_fato = 'Novo Hamburgo'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Masculino' AND v.cor = 'Parda' AND o.municipio_fato = 'Novo Hamburgo'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=427; multiset_sha256=aca879e191ea2e6fa3e3dfe3e2722f28d3e82764eb42829181465ee856b21518
+Erro: (nenhum)
+
+--- ID 189 (status=ERRO) ---
+Pergunta: Quais as vítimas do sexo feminino com idade entre 18 e 29 em São Leopoldo?
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino' AND v.idade BETWEEN 18 AND 29 AND o.municipio_fato = 'São Leopoldo'
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino' AND v.idade BETWEEN 18 AND 29 AND o.municipio_fato = 'São Leopoldo'
+Esperado: linhas=3138; multiset_sha256=e62d45266b15bc738f8b35b8a057f65e719210db61b6bf1b467570a8909d7d1f
+Erro: (nenhum)
+
+--- ID 190 (status=ERRO) ---
+Pergunta: Apresente as vítimas do sexo masculino com 60 anos ou mais em Rio Grande
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Masculino' AND v.idade >= 60 AND o.municipio_fato = 'Rio Grande'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Masculino' AND v.idade >= 60 AND o.municipio_fato = 'Rio Grande'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=2056; multiset_sha256=4cad5136ce9d576bdf764ba93cc77ac3f1887b297cffbe54045779250c354cad
+Erro: (nenhum)
+
+--- ID 191 (status=ERRO) ---
+Pergunta: Liste as vítimas do sexo feminino registradas em março de 2025
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino'
+AND EXTRACT(YEAR FROM o.data_fato) = 2025
+AND EXTRACT(MONTH FROM o.data_fato) = 3
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino'
+AND EXTRACT(YEAR FROM o.data_fato) = 2025
+AND EXTRACT(MONTH FROM o.data_fato) = 3
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=33484; multiset_sha256=a5e31ad18497cbe931ad95f703f2db01224ca1ebc7caca72ff14e5cb6355927f
+Erro: (nenhum)
+
+--- ID 192 (status=ERRO) ---
+Pergunta: Mostre as vítimas do sexo masculino com cor Branca em 2026
+Resposta: SELECT COUNT(*) FROM vitima WHERE ano_ocorrencia = 2026 AND sexo = 'Masculino' AND cor = 'Branca';
+SQL extraido: SELECT COUNT(*) FROM vitima WHERE ano_ocorrencia = 2026 AND sexo = 'Masculino' AND cor = 'Branca';
+Esperado: linhas=142210; multiset_sha256=ade2ca1fd6dbe91b7c1fdebe836e976fb5b49402a4f3a3bf821bd3a815b75119
+Erro: (nenhum)
+
+--- ID 193 (status=ERRO) ---
+Pergunta: Quais as vítimas com cor Parda em 2025?
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2025 AND v.cor = 'Parda'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2025 AND v.cor = 'Parda'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=34290; multiset_sha256=052f09312b00278f92e23672ed8e337d8ab559ef528007663cef3780443c28fa
+Erro: (nenhum)
+
+--- ID 194 (status=ERRO) ---
+Pergunta: Apresente as vítimas com idade entre 30 e 59 em Porto Alegre
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade BETWEEN 30 AND 59
+AND o.municipio_fato = 'Porto Alegre'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade BETWEEN 30 AND 59
+AND o.municipio_fato = 'Porto Alegre'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=111480; multiset_sha256=8bc47a9a786895c916ab6edb52e31ad37a9dbf03569185aa5d91726e613e6e7d
+Erro: (nenhum)
+
+--- ID 195 (status=ERRO) ---
+Pergunta: Liste as vítimas do sexo feminino com idade entre 30 e 59 em março de 2025
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino'
+  AND v.idade BETWEEN 30 AND 59
+  AND EXTRACT(YEAR FROM o.data_fato) = 2025
+  AND EXTRACT(MONTH FROM o.data_fato) = 3
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.sexo = 'Feminino'
+  AND v.idade BETWEEN 30 AND 59
+  AND EXTRACT(YEAR FROM o.data_fato) = 2025
+  AND EXTRACT(MONTH FROM o.data_fato) = 3
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=18572; multiset_sha256=19acae944fe210042bed8cd3f64f941f176ddb10227e0d2a82db156b48b9ce1f
+Erro: (nenhum)
+
+--- ID 196 (status=ERRO) ---
+Pergunta: Mostre as vítimas com cor Indígena em 2025
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2025 AND v.cor = 'Indígena'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2025 AND v.cor = 'Indígena'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=1178; multiset_sha256=efe6bd584e5ddf0479579778027c3682ee6e4008cf2c096bb825555069012d42
+Erro: (nenhum)
+
+--- ID 197 (status=ERRO) ---
+Pergunta: Quais as vítimas com idade entre 60 e 65 em Canoas?
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade BETWEEN 60 AND 65 AND o.municipio_fato = 'Canoas'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade BETWEEN 60 AND 65 AND o.municipio_fato = 'Canoas'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=2873; multiset_sha256=97499a282386ed355203223df22dd9c5c62e3e48cfb36a8d8e6771376b8b4a7a
+Erro: (nenhum)
+
+--- ID 198 (status=ERRO_SQL) ---
+Pergunta: Liste as vítimas do sexo masculino com cor Amarela em 2026
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2026
+AND v.sexo = 'Masculino'
+AND v.cor = 'Amarela'
+ORDER BY v.idade DESC, v.sequencia ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2026
+AND v.sexo = 'Masculino'
+AND v.cor = 'Amarela'
+ORDER BY v.idade DESC, v.sequencia ASC;
+Esperado: linhas=302; multiset_sha256=5b297fbfaf2d626e110454fc831cb109f1fd43c19197e60e2bd12659a5148af9
+Erro: PG 42703: column v.sequencia does not exist
+LINE 7: ORDER BY v.idade DESC, v.sequencia ASC;
+                               ^
+HINT:  Perhaps you meant to reference the column "o.sequencia".
+
+
+--- ID 199 (status=ERRO) ---
+Pergunta: Apresente as vítimas com 60 anos ou mais em Santa Maria
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade >= 60 AND o.municipio_fato = 'Santa Maria'
+ORDER BY v.idade DESC, v.sexo ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE v.idade >= 60 AND o.municipio_fato = 'Santa Maria'
+ORDER BY v.idade DESC, v.sexo ASC;
+Esperado: linhas=5553; multiset_sha256=1c093de8adc36048e539803784e40234fde926aaeb358d10136178611f461ac8
+Erro: (nenhum)
+
+--- ID 200 (status=ERRO_SQL) ---
+Pergunta: Me diga as vítimas com cor Parda e sexo feminino em 2026
+Resposta: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2026
+AND v.cor ILIKE unaccent('parda')
+AND v.sexo ILIKE unaccent('feminino')
+ORDER BY v.idade DESC, v.sequencia ASC;
+SQL extraido: SELECT v.idade, v.sexo, v.cor
+FROM vitima v
+JOIN ocorrencia o ON v.ano_ocorrencia = o.ano_ocorrencia AND v.sequencia_ocorrencia = o.sequencia
+WHERE EXTRACT(YEAR FROM o.data_fato) = 2026
+AND v.cor ILIKE unaccent('parda')
+AND v.sexo ILIKE unaccent('feminino')
+ORDER BY v.idade DESC, v.sequencia ASC;
+Esperado: linhas=16657; multiset_sha256=e34bd65ff8d82730cf434fcb11b4d43c29b3e87b7047b142bc87193a80058e22
+Erro: PG 42703: column v.sequencia does not exist
+LINE 7: ORDER BY v.idade DESC, v.sequencia ASC;
+                               ^
+HINT:  Perhaps you meant to reference the column "o.sequencia".
+
+
+--- ID 201 (status=ERRO) ---
+Pergunta: Quantas vítimas do sexo feminino por município?
+Resposta: SELECT COUNT(*) AS total, municipio_fato FROM vitima JOIN ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia WHERE sexo = 'Feminino' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT COUNT(*) AS total, municipio_fato FROM vitima JOIN ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia WHERE sexo = 'Feminino' GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=497; multiset_sha256=f8bf5057d1200b33a31551d9f1c00b977cf6fae9b42455a7f68f16ff8ad06f17
+Erro: (nenhum)
+
+--- ID 202 (status=ERRO) ---
+Pergunta: Quantas vítimas com cor Parda por tipo de crime?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE unaccent(cor) ILIKE unaccent('parda') GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE unaccent(cor) ILIKE unaccent('parda') GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=202; multiset_sha256=b422e7eff61aeb174c589ef70f546b28e111a66c9d04497119325016d861d610
+Erro: (nenhum)
+
+--- ID 205 (status=ERRO) ---
+Pergunta: Quantas vítimas do sexo masculino por tipo de crime?
+Resposta: SELECT tipo_enquadramento, COUNT(*) FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE sexo = 'Masculino' GROUP BY tipo_enquadramento ORDER BY COUNT(*) DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE sexo = 'Masculino' GROUP BY tipo_enquadramento ORDER BY COUNT(*) DESC, tipo_enquadramento ASC
+Esperado: linhas=260; multiset_sha256=75f089d21f2754d7191ad67efa534826f431a76830c6c55afa241b3c40e4dbe9
+Erro: (nenhum)
+
+--- ID 206 (status=ERRO) ---
+Pergunta: Qual a contagem de vítimas com idade entre 0 e 17 por município?
+Resposta: SELECT COUNT(*) AS total, municipio_fato FROM vitima JOIN ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia WHERE idade BETWEEN 0 AND 17 GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT COUNT(*) AS total, municipio_fato FROM vitima JOIN ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia WHERE idade BETWEEN 0 AND 17 GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=495; multiset_sha256=3978f10ab8784f17e5f4749c6d5b15fe8004b723aaf2d22cb12d23f9212b1922
+Erro: (nenhum)
+
+--- ID 208 (status=ERRO) ---
+Pergunta: Mostre a distribuição de vítimas do sexo feminino por faixa etária em 2025
+Resposta: SELECT 
+  CASE 
+    WHEN idade BETWEEN 0 AND 17 THEN '0-17'
+    WHEN idade BETWEEN 18 AND 34 THEN '18-34'
+    WHEN idade BETWEEN 35 AND 59 THEN '35-59'
+    ELSE '60+'
+  END AS faixa_etaria,
+  COUNT(*) AS total
+FROM 
+  vitima
+JOIN 
+  ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia
+WHERE 
+  EXTRACT(YEAR FROM ocorrencia.data_fato) = 2025 AND vitima.sexo = 'F'
+GROUP BY 
+  faixa_etaria
+ORDER BY 
+  total DESC, faixa_etaria ASC;
+SQL extraido: SELECT 
+  CASE 
+    WHEN idade BETWEEN 0 AND 17 THEN '0-17'
+    WHEN idade BETWEEN 18 AND 34 THEN '18-34'
+    WHEN idade BETWEEN 35 AND 59 THEN '35-59'
+    ELSE '60+'
+  END AS faixa_etaria,
+  COUNT(*) AS total
+FROM 
+  vitima
+JOIN 
+  ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia
+WHERE 
+  EXTRACT(YEAR FROM ocorrencia.data_fato) = 2025 AND vitima.sexo = 'F'
+GROUP BY 
+  faixa_etaria
+ORDER BY 
+  total DESC, faixa_etaria ASC;
+Esperado: linhas=5; multiset_sha256=72aaae595c7b8838047a16381108486a040cdb380cb9544f4ef939bf78f03147
+Erro: (nenhum)
+
+--- ID 209 (status=ERRO) ---
+Pergunta: Quantas vítimas com 60 anos ou mais por tipo de crime?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE vitima.idade >= 60 GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE vitima.idade >= 60 GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC
+Esperado: linhas=228; multiset_sha256=e071d2f63fee00f716b5daca86241e3b90ba0923262440dac856f455ca1096b8
+Erro: (nenhum)
+
+--- ID 210 (status=ERRO) ---
+Pergunta: Qual o total de vítimas com cor Preta por município?
+Resposta: SELECT SUM(qtd_vitimas) AS total_vitimas_preta, municipio_fato
+FROM ocorrencia
+JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia
+WHERE unaccent(cor) ILIKE unaccent('Preta')
+GROUP BY municipio_fato
+ORDER BY total_vitimas_preta DESC, municipio_fato ASC
+SQL extraido: SELECT SUM(qtd_vitimas) AS total_vitimas_preta, municipio_fato
+FROM ocorrencia
+JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia
+WHERE unaccent(cor) ILIKE unaccent('Preta')
+GROUP BY municipio_fato
+ORDER BY total_vitimas_preta DESC, municipio_fato ASC
+Esperado: linhas=446; multiset_sha256=cf38d5615d74a823dcfdc41a8c04784f1213b2515e98df535c968e4f815c6162
+Erro: (nenhum)
+
+--- ID 211 (status=ERRO) ---
+Pergunta: Enumere a quantidade de vítimas por faixa etária em 2025
+Resposta: SELECT idade, COUNT(*) AS total FROM vitima WHERE ano_ocorrencia = 2025 GROUP BY idade ORDER BY total DESC, idade ASC
+SQL extraido: SELECT idade, COUNT(*) AS total FROM vitima WHERE ano_ocorrencia = 2025 GROUP BY idade ORDER BY total DESC, idade ASC
+Esperado: linhas=5; multiset_sha256=c084678f04142247a2f2467b4214c5700b59e7dab7d3fb0c614f043c99810513
+Erro: (nenhum)
+
+--- ID 213 (status=ERRO) ---
+Pergunta: Liste a quantidade de vítimas com cor Sem informação por município
+Resposta: SELECT COUNT(*) FROM vitima WHERE cor = 'Sem informação'
+SQL extraido: SELECT COUNT(*) FROM vitima WHERE cor = 'Sem informação'
+Esperado: linhas=497; multiset_sha256=e91f75c4347fac178ff67d7bacac7652a0f8e95eaafe18ca7d2507e140c2c331
+Erro: (nenhum)
+
+--- ID 217 (status=ERRO) ---
+Pergunta: Mostre a distribuição de vítimas do sexo feminino por faixa etária em 2026
+Resposta: SELECT 
+  CASE 
+    WHEN idade BETWEEN 0 AND 17 THEN '0-17'
+    WHEN idade BETWEEN 18 AND 34 THEN '18-34'
+    WHEN idade BETWEEN 35 AND 59 THEN '35-59'
+    ELSE '60+'
+  END AS faixa_etaria,
+  COUNT(*) AS total
+FROM 
+  vitima
+JOIN 
+  ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia
+WHERE 
+  EXTRACT(YEAR FROM ocorrencia.data_fato) = 2026 AND vitima.sexo = 'F'
+GROUP BY 
+  faixa_etaria
+ORDER BY 
+  total DESC, faixa_etaria ASC;
+SQL extraido: SELECT 
+  CASE 
+    WHEN idade BETWEEN 0 AND 17 THEN '0-17'
+    WHEN idade BETWEEN 18 AND 34 THEN '18-34'
+    WHEN idade BETWEEN 35 AND 59 THEN '35-59'
+    ELSE '60+'
+  END AS faixa_etaria,
+  COUNT(*) AS total
+FROM 
+  vitima
+JOIN 
+  ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia
+WHERE 
+  EXTRACT(YEAR FROM ocorrencia.data_fato) = 2026 AND vitima.sexo = 'F'
+GROUP BY 
+  faixa_etaria
+ORDER BY 
+  total DESC, faixa_etaria ASC;
+Esperado: linhas=5; multiset_sha256=3fa1f1cb789dc221b2e5c52b78db7369e4f1d744ac9a1532d2cc77b85eeafa19
+Erro: (nenhum)
+
+--- ID 218 (status=ERRO) ---
+Pergunta: Relacione a contagem de vítimas por faixa etária em 2025
+Resposta: SELECT idade, COUNT(*) AS total FROM vitima WHERE ano_ocorrencia = 2025 GROUP BY idade ORDER BY total DESC, idade ASC
+SQL extraido: SELECT idade, COUNT(*) AS total FROM vitima WHERE ano_ocorrencia = 2025 GROUP BY idade ORDER BY total DESC, idade ASC
+Esperado: linhas=5; multiset_sha256=c084678f04142247a2f2467b4214c5700b59e7dab7d3fb0c614f043c99810513
+Erro: (nenhum)
+
+--- ID 220 (status=ERRO) ---
+Pergunta: Informe a quantidade de vítimas com idade entre 30 e 59 por município
+Resposta: SELECT COUNT(*) AS total, municipio_fato FROM vitima JOIN ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia WHERE idade BETWEEN 30 AND 59 GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+SQL extraido: SELECT COUNT(*) AS total, municipio_fato FROM vitima JOIN ocorrencia ON vitima.ano_ocorrencia = ocorrencia.ano_ocorrencia AND vitima.sequencia_ocorrencia = ocorrencia.sequencia WHERE idade BETWEEN 30 AND 59 GROUP BY municipio_fato ORDER BY total DESC, municipio_fato ASC
+Esperado: linhas=497; multiset_sha256=55635b3055271b6a6a20da664f396da3063489bc0e7e289ac0750d04e9db7684
+Erro: (nenhum)
+
+--- ID 223 (status=ERRO) ---
+Pergunta: Quais os 10 tipos de crime com mais vítimas pardas?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE cor = 'Parda' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE cor = 'Parda' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=4f594535c36d53327b70bf0f4b841df93bb1ee86dc76e309bbb3ae9137c622cf
+Erro: (nenhum)
+
+--- ID 224 (status=ERRO) ---
+Pergunta: Quais os 5 tipos de crime com mais vítimas do sexo masculino?
+Resposta: SELECT o.tipo_fato, COUNT(v.slot) AS total
+FROM ocorrencia o
+JOIN vitima v ON o.ano_ocorrencia = v.ano_ocorrencia AND o.sequencia = v.sequencia_ocorrencia
+WHERE v.sexo = 'Masculino'
+GROUP BY o.tipo_fato
+ORDER BY total DESC, o.tipo_fato ASC
+LIMIT 5
+SQL extraido: SELECT o.tipo_fato, COUNT(v.slot) AS total
+FROM ocorrencia o
+JOIN vitima v ON o.ano_ocorrencia = v.ano_ocorrencia AND o.sequencia = v.sequencia_ocorrencia
+WHERE v.sexo = 'Masculino'
+GROUP BY o.tipo_fato
+ORDER BY total DESC, o.tipo_fato ASC
+LIMIT 5
+Esperado: linhas=5; ordenada_sha256=6124dfd1fc5b8fe47e386313f61a17c70826c121873959bc52115a8f4a8d0ae7
+Erro: (nenhum)
+
+--- ID 225 (status=ERRO) ---
+Pergunta: Quais os 10 bairros de Porto Alegre com mais vítimas do sexo feminino?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE vitima.sexo = 'Feminino' AND ocorrencia.municipio_fato = 'Porto Alegre' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE vitima.sexo = 'Feminino' AND ocorrencia.municipio_fato = 'Porto Alegre' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=42d14be017becd7b2380b2977dada242065f38249b77dd7faaf8d205db4c992b
+Erro: (nenhum)
+
+--- ID 228 (status=ERRO) ---
+Pergunta: Quais os 10 tipos de crime com mais vítimas com 60 anos ou mais?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE vitima.idade >= 60 GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE vitima.idade >= 60 GROUP BY tipo_enquadramento ORDER BY total DESC, tipo_enquadramento ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=78c4c4261e9a05d82fdabf459f27edc281b896ef23993d52e99db3dd1028b0df
+Erro: (nenhum)
+
+--- ID 232 (status=ERRO) ---
+Pergunta: Quais os 10 bairros de Canoas com mais vítimas do sexo feminino?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE ocorrencia.municipio_fato = 'Canoas' AND vitima.sexo = 'F' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE ocorrencia.municipio_fato = 'Canoas' AND vitima.sexo = 'F' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=0b6f91796d38dddda379e28c0a861f2b65b49ed9b35c137896e96f93ee5e4977
+Erro: (nenhum)
+
+--- ID 235 (status=ERRO) ---
+Pergunta: Quais os 5 bairros de Porto Alegre com mais vítimas com 60 anos ou mais?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE vitima.idade >= 60 AND ocorrencia.municipio_fato = 'Porto Alegre' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia WHERE vitima.idade >= 60 AND ocorrencia.municipio_fato = 'Porto Alegre' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=82cefd82fd418f10735b44e279956a482d975da5081bff9718dde9163da11444
+Erro: (nenhum)
+
+--- ID 238 (status=ERRO) ---
+Pergunta: Quais os 5 bairros de Santa Maria com mais vítimas do sexo masculino?
+Resposta: SELECT bairro, COUNT(*) AS total
+FROM ocorrencia
+JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia
+WHERE vitima.sexo = 'Masculino' AND ocorrencia.municipio_fato = 'Santa Maria'
+GROUP BY bairro
+ORDER BY total DESC, bairro ASC
+LIMIT 5
+SQL extraido: SELECT bairro, COUNT(*) AS total
+FROM ocorrencia
+JOIN vitima ON ocorrencia.ano_ocorrencia = vitima.ano_ocorrencia AND ocorrencia.sequencia = vitima.sequencia_ocorrencia
+WHERE vitima.sexo = 'Masculino' AND ocorrencia.municipio_fato = 'Santa Maria'
+GROUP BY bairro
+ORDER BY total DESC, bairro ASC
+LIMIT 5
+Esperado: linhas=5; ordenada_sha256=ccab5b4527dc2c1f276dc9d985d89cb8e507d086b101953240ab174829252413
+Erro: (nenhum)
+
+--- ID 241 (status=ERRO) ---
+Pergunta: Quantas ocorrências foram registradas no Centro Histórico de Porto Alegre?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Centro Histórico' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Centro Histórico' AND municipio_fato = 'Porto Alegre';
+Esperado: 11423
+Erro: (nenhum)
+
+--- ID 242 (status=ERRO) ---
+Pergunta: Me informe o total de ocorrências no bairro Petrópolis de Porto Alegre
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Petrópolis' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Petrópolis' AND municipio_fato = 'Porto Alegre';
+Esperado: 5810
+Erro: (nenhum)
+
+--- ID 243 (status=ERRO) ---
+Pergunta: Quero saber quantas ocorrências há no Menino Deus, na capital gaúcha
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Menino Deus' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Menino Deus' AND municipio_fato = 'Porto Alegre';
+Esperado: 5222
+Erro: (nenhum)
+
+--- ID 244 (status=ERRO) ---
+Pergunta: Qual o número de ocorrências no bairro Restinga, em Porto Alegre?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Restinga' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Restinga' AND municipio_fato = 'Porto Alegre';
+Esperado: 8311
+Erro: (nenhum)
+
+--- ID 245 (status=ERRO) ---
+Pergunta: Gostaria do total de ocorrências no Sarandi porto-alegrense
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Sarandi' AND local_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Sarandi' AND local_fato = 'Porto Alegre';
+Esperado: 7271
+Erro: (nenhum)
+
+--- ID 246 (status=ERRO) ---
+Pergunta: No Partenon, em Porto Alegre, qual o volume de ocorrências?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE local_fato = 'Partenon' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE local_fato = 'Partenon' AND municipio_fato = 'Porto Alegre';
+Esperado: 7701
+Erro: (nenhum)
+
+--- ID 247 (status=ERRO) ---
+Pergunta: Em Canoas, quantas ocorrências o bairro Niterói registrou?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Canoas' AND bairro = 'Niterói';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Canoas' AND bairro = 'Niterói';
+Esperado: 4634
+Erro: (nenhum)
+
+--- ID 248 (status=ERRO) ---
+Pergunta: Qual a contagem de ocorrências no Petrópolis de Passo Fundo?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Petrópolis' AND municipio_fato = 'Passo Fundo';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Petrópolis' AND municipio_fato = 'Passo Fundo';
+Esperado: 2044
+Erro: (nenhum)
+
+--- ID 249 (status=ERRO) ---
+Pergunta: Quantas ocorrências aconteceram no Petrópolis de Caxias do Sul?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Petrópolis' AND municipio_fato = 'Caxias do Sul';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Petrópolis' AND municipio_fato = 'Caxias do Sul';
+Esperado: 478
+Erro: (nenhum)
+
+--- ID 250 (status=ERRO) ---
+Pergunta: No Águas Claras de Viamão, quantas ocorrências foram registradas?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Águas Claras' AND local_fato = 'Viamão';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Águas Claras' AND local_fato = 'Viamão';
+Esperado: 740
+Erro: (nenhum)
+
+--- ID 251 (status=ERRO) ---
+Pergunta: O bairro Cristal, na capital, registrou quantas ocorrências?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Cristal' AND municipio_fato = 'Capital';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Cristal' AND municipio_fato = 'Capital';
+Esperado: 4062
+Erro: (nenhum)
+
+--- ID 252 (status=ERRO) ---
+Pergunta: Me diga o total de ocorrências no bairro Cavalhada, em Porto Alegre
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Cavalhada' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Cavalhada' AND municipio_fato = 'Porto Alegre';
+Esperado: 3986
+Erro: (nenhum)
+
+--- ID 253 (status=ERRO) ---
+Pergunta: Qual a quantidade de ocorrências no Bom Jesus, em Porto Alegre?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Bom Jesus' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Bom Jesus' AND municipio_fato = 'Porto Alegre';
+Esperado: 2891
+Erro: (nenhum)
+
+--- ID 254 (status=ERRO) ---
+Pergunta: Informe a contagem de ocorrências no bairro Glória, em Porto Alegre
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Glória' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Glória' AND municipio_fato = 'Porto Alegre';
+Esperado: 2237
+Erro: (nenhum)
+
+--- ID 255 (status=ERRO) ---
+Pergunta: O bairro Hípica, na capital gaúcha, contabilizou quantas ocorrências?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Hípica' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Hípica' AND municipio_fato = 'Porto Alegre';
+Esperado: 1898
+Erro: (nenhum)
+
+--- ID 256 (status=ERRO) ---
+Pergunta: Em Porto Alegre, o bairro Teresópolis teve qual volume de ocorrências?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro = 'Teresópolis';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro = 'Teresópolis';
+Esperado: 1877
+Erro: (nenhum)
+
+--- ID 257 (status=ERRO) ---
+Pergunta: Apresente o número de ocorrências no Camaquã, em Porto Alegre
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Camaquã' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Camaquã' AND municipio_fato = 'Porto Alegre';
+Esperado: 1850
+Erro: (nenhum)
+
+--- ID 258 (status=ERRO) ---
+Pergunta: Detalhe quantas ocorrências o bairro Humaitá registrou em Porto Alegre
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Humaitá' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE bairro = 'Humaitá' AND municipio_fato = 'Porto Alegre';
+Esperado: 1772
+Erro: (nenhum)
+
+--- ID 259 (status=ERRO) ---
+Pergunta: Relate a quantidade de ocorrências no Santo Antônio, em Porto Alegre
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Santo Antônio' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Santo Antônio' AND municipio_fato = 'Porto Alegre';
+Esperado: 1546
+Erro: (nenhum)
+
+--- ID 260 (status=ERRO) ---
+Pergunta: O Belém Novo, em Porto Alegre, teve qual contagem de ocorrências?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Belém Novo' AND local_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE municipio_fato = 'Belém Novo' AND local_fato = 'Porto Alegre';
+Esperado: 1455
+Erro: (nenhum)
+
+--- ID 261 (status=ERRO) ---
+Pergunta: Quais os tipos de crime registrados no Centro Histórico de Porto Alegre?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Centro Histórico' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Centro Histórico' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=156; multiset_sha256=15482d9dfe450d496f1a2dd313748ecebb61f89502b7a72720cefd5b5f2e2cac
+Erro: (nenhum)
+
+--- ID 262 (status=ERRO) ---
+Pergunta: Me mostre os tipos de ocorrência registrados no bairro Petrópolis de Porto Alegre
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE bairro = 'Petrópolis' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE bairro = 'Petrópolis' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=139; multiset_sha256=449a3a5722c62f341cafab5d8bdf86dc1d113ce9f5b617a002ae42bdd13c4733
+Erro: (nenhum)
+
+--- ID 263 (status=ERRO) ---
+Pergunta: Liste os tipos de crime na Restinga porto-alegrense
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Restinga' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Restinga' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=146; multiset_sha256=741478958416be7305db08fcee747c43db4e7422ab57fe07d310802db3feaf7e
+Erro: (nenhum)
+
+--- ID 264 (status=ERRO) ---
+Pergunta: Quais bairros têm Petrópolis no nome?
+Resposta: SELECT bairro FROM ocorrencia WHERE unaccent(bairro) ILIKE unaccent('%Petrópolis%')
+SQL extraido: SELECT bairro FROM ocorrencia WHERE unaccent(bairro) ILIKE unaccent('%Petrópolis%')
+Esperado: linhas=35; multiset_sha256=132986ad925dc884896485659937c530d34a7a478cc09c0e2134edac50c5cc4b
+Erro: (nenhum)
+
+--- ID 265 (status=ERRO) ---
+Pergunta: Em quais bairros de Porto Alegre aparece Centro?
+Resposta: SELECT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro LIKE '%Centro%' ORDER BY qtd_vitimas DESC, bairro ASC
+SQL extraido: SELECT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro LIKE '%Centro%' ORDER BY qtd_vitimas DESC, bairro ASC
+Esperado: linhas=13; multiset_sha256=8b17ae355dae3311f74f86b5f1908c5ed2a2bea2d2c0f35be1733a924019a7cd
+Erro: (nenhum)
+
+--- ID 266 (status=ERRO) ---
+Pergunta: Gostaria de ver os bairros de Porto Alegre começando com São
+Resposta: SELECT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro LIKE 'São%' ORDER BY bairro ASC
+SQL extraido: SELECT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro LIKE 'São%' ORDER BY bairro ASC
+Esperado: linhas=32; multiset_sha256=672f09d705f40cf18dffff872b13a34a6f002487bc81b0f46d260cbc74c062b7
+Erro: (nenhum)
+
+--- ID 267 (status=ERRO) ---
+Pergunta: Que tipos de crime ocorreram no Niterói de Canoas?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Niterói' OR municipio_fato = 'Canoas';
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Niterói' OR municipio_fato = 'Canoas';
+Esperado: linhas=133; multiset_sha256=e6162f5f5a2f2fa4b73727b3754dbef6ee38f9262737d5f3a5a29492469b4e90
+Erro: (nenhum)
+
+--- ID 268 (status=ERRO) ---
+Pergunta: Enumere os tipos de ocorrência registrados no Cristal, em Porto Alegre
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Cristal' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Cristal' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=132; multiset_sha256=2fdb68a2cfb5b1a0800abe73e24c8e2d4069074bc1e0b6f5f67a782c308c7c6a
+Erro: (nenhum)
+
+--- ID 269 (status=ERRO) ---
+Pergunta: Quais tipos de crime aconteceram no Sarandi, em Porto Alegre?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Sarandi' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Sarandi' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=148; multiset_sha256=f3fe2faef488c05cb4d4afd838d7110fc5fedf33c5311e457f2025c00fb6664c
+Erro: (nenhum)
+
+--- ID 270 (status=ERRO) ---
+Pergunta: Liste os bairros porto-alegrenses que contêm Jardim no nome
+Resposta: SELECT DISTINCT bairro FROM ocorrencia WHERE bairro ILIKE '%Jardim%' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT bairro FROM ocorrencia WHERE bairro ILIKE '%Jardim%' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=70; multiset_sha256=c238286742c5a7ce490ebf2ca57696b726e0d6e4a26313c973117b78b4d1f4f2
+Erro: (nenhum)
+
+--- ID 271 (status=ERRO) ---
+Pergunta: Apresente os tipos de crime no Águas Claras viamonense
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Águas Claras' AND tipo_fato = 'viamonense' ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Águas Claras' AND tipo_fato = 'viamonense' ORDER BY tipo_enquadramento ASC
+Esperado: linhas=75; multiset_sha256=027b298051306f190c7c770b17f3f392fbf297b22c74bf62390420b5581ca8e5
+Erro: (nenhum)
+
+--- ID 272 (status=ERRO) ---
+Pergunta: Quais bairros de Porto Alegre apresentam Menino Deus no nome?
+Resposta: SELECT DISTINCT bairro FROM ocorrencia WHERE bairro ILIKE '%Menino Deus%' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT bairro FROM ocorrencia WHERE bairro ILIKE '%Menino Deus%' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=4; multiset_sha256=8712575854ba9e54dd6331d0920d473815f1f3fd96819070fa73da8f76b811ed
+Erro: (nenhum)
+
+--- ID 273 (status=ERRO) ---
+Pergunta: Quais os tipos de ocorrência registrados no Menino Deus de Porto Alegre?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Menino Deus' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Menino Deus' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=143; multiset_sha256=fd8a390e012521fcc46f2b83905c85ff56af8d0b12700b02da869c87d748d29e
+Erro: (nenhum)
+
+--- ID 274 (status=ERRO) ---
+Pergunta: No Partenon, em Porto Alegre, quais tipos de ocorrência aconteceram?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE local_fato = 'Partenon' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE local_fato = 'Partenon' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=171; multiset_sha256=c9181004173f369b4ee45f9e04a56edfd6ffb52ab164aadb533267f2faece516
+Erro: (nenhum)
+
+--- ID 275 (status=ERRO) ---
+Pergunta: Quais bairros da capital gaúcha terminam com Novo?
+Resposta: SELECT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro ILIKE '%Novo' ORDER BY bairro ASC;
+SQL extraido: SELECT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro ILIKE '%Novo' ORDER BY bairro ASC;
+Esperado: linhas=12; multiset_sha256=9b12caa70c71b6d1cef61e0ee6df2fe15126ad828f68ad9d263610b0b0feae27
+Erro: (nenhum)
+
+--- ID 276 (status=ERRO) ---
+Pergunta: Me apresente os tipos de crime no Moinhos de Vento de Porto Alegre
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Moinhos de Vento' AND municipio_fato = 'Porto Alegre' ORDER BY tipo_enquadramento ASC
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Moinhos de Vento' AND municipio_fato = 'Porto Alegre' ORDER BY tipo_enquadramento ASC
+Esperado: linhas=112; multiset_sha256=26bc9122a30da99924b373e1dc70fe9c065200ce23b54b28dfe7e9f98d7fca4d
+Erro: (nenhum)
+
+--- ID 277 (status=ERRO) ---
+Pergunta: Quero ver os bairros de Porto Alegre com Petrópolis no nome
+Resposta: SELECT DISTINCT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro ILIKE '%Petrópolis%'
+SQL extraido: SELECT DISTINCT bairro FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND bairro ILIKE '%Petrópolis%'
+Esperado: linhas=9; multiset_sha256=c49e92d0752203cda96bfeb0be30c3d030e9979e0522fb92783a5272eda304e7
+Erro: (nenhum)
+
+--- ID 278 (status=ERRO) ---
+Pergunta: Detalhe os tipos de ocorrência registrados no Glória de Porto Alegre
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Glória' AND municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Glória' AND municipio_fato = 'Porto Alegre'
+Esperado: linhas=119; multiset_sha256=92939cfccc38ec6bd748f8772856fd65585093de7c802f1d9f8d024e5d0047bb
+Erro: (nenhum)
+
+--- ID 279 (status=ERRO) ---
+Pergunta: Que tipos de ocorrência aconteceram no Hípica de Porto Alegre?
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Hípica de Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Hípica de Porto Alegre'
+Esperado: linhas=108; multiset_sha256=89e558187fb8a9a4cf4cda156d1f45503ffa66cd65f27ecd4c235b7fd05532ad
+Erro: (nenhum)
+
+--- ID 280 (status=ERRO) ---
+Pergunta: Gostaria dos tipos de crime em Teresópolis, em Porto Alegre
+Resposta: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Teresópolis' OR municipio_fato = 'Porto Alegre'
+SQL extraido: SELECT DISTINCT tipo_enquadramento FROM ocorrencia WHERE municipio_fato = 'Teresópolis' OR municipio_fato = 'Porto Alegre'
+Esperado: linhas=105; multiset_sha256=01185300c33b541eabe4acaa9f418ddb271ce8b0e5cf6f3608c184d6cad3dfe5
+Erro: (nenhum)
+
+--- ID 281 (status=ERRO) ---
+Pergunta: Quais os 10 bairros de Porto Alegre com mais ocorrências?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=d088bfa725780c59736b9a328a0852b858e84b5f91bd87f1df0bb80b49351184
+Erro: (nenhum)
+
+--- ID 282 (status=ERRO) ---
+Pergunta: Quais os 10 bairros canoenses com maior volume de ocorrências?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Canoas' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Canoas' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=08363bad88c0bf3d223777f1941543c0cafda4111872e099a931ed0e7fe49ab8
+Erro: (nenhum)
+
+--- ID 283 (status=ERRO) ---
+Pergunta: Liste os 10 bairros de Gravataí com mais ocorrências
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Gravataí' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Gravataí' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=775d69f968a690726bd55c733eb03b7a889ab6b6ccb866ed9861efc51d8adc76
+Erro: (nenhum)
+
+--- ID 284 (status=ERRO) ---
+Pergunta: Em Pelotas, quais os 10 bairros com mais ocorrências?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Pelotas' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Pelotas' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=4830cd84e10cd700426de7f1f1bd7778490cfce64baf2c61d2a86f69d2108a43
+Erro: (nenhum)
+
+--- ID 285 (status=ERRO) ---
+Pergunta: Quero os 5 bairros de Santa Maria com mais ocorrências
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Santa Maria' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Santa Maria' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=8d7fadbc3c7d5b1cbb79d0db3dad3b77c21d08ecd2688753ca944fe767eaf318
+Erro: (nenhum)
+
+--- ID 286 (status=ERRO) ---
+Pergunta: Em Caxias do Sul, me mostre os 5 bairros com maior volume de ocorrências
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Caxias do Sul' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=25ce98de68152a487ace7f02398b34cd3d1d0e62a8b7db8060c2feddba12d5e6
+Erro: (nenhum)
+
+--- ID 287 (status=ERRO) ---
+Pergunta: No Petrópolis de Porto Alegre, quais os 10 crimes mais frequentes?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Petrópolis' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Petrópolis' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=c3273700b904be222b9d3bf5ad989a84da5014f76965de90e73f8bd966f0d6d1
+Erro: (nenhum)
+
+--- ID 288 (status=ERRO) ---
+Pergunta: Liste os 10 tipos de ocorrência mais frequentes no Centro Histórico de Porto Alegre
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Centro Histórico' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Centro Histórico' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=3a7fd764fb9dd507620f959b5c1072e9ae64a21a1e64cef6165068505bc6990f
+Erro: (nenhum)
+
+--- ID 289 (status=ERRO) ---
+Pergunta: Quais os 5 crimes mais frequentes na Restinga, em Porto Alegre?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Restinga' AND municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Restinga' AND municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=eb3a7be65e1db44ee639b85d1d72f93cd9865f2f503e4caf0cdb904da1775a7d
+Erro: (nenhum)
+
+--- ID 290 (status=ERRO) ---
+Pergunta: Me mostre os 10 tipos de ocorrência mais comuns no Sarandi, em Porto Alegre
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Sarandi' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Sarandi' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=7a4e306287305732246a4cb32c295c51c681416f764a7da2901aa4e9abed39cd
+Erro: (nenhum)
+
+--- ID 291 (status=ERRO) ---
+Pergunta: No Menino Deus, em Porto Alegre, quais os 10 crimes mais frequentes?
+Resposta: SELECT o.tipo_fato, COUNT(*) AS total
+FROM ocorrencia o
+JOIN vitima v ON o.ano_ocorrencia = v.ano_ocorrencia AND o.sequencia = v.sequencia_ocorrencia
+WHERE o.municipio_fato = 'Porto Alegre' AND v.sexo = 'Masculino' AND v.idade BETWEEN 0 AND 12
+GROUP BY o.tipo_fato
+ORDER BY total DESC, o.tipo_fato ASC
+LIMIT 10
+SQL extraido: SELECT o.tipo_fato, COUNT(*) AS total
+FROM ocorrencia o
+JOIN vitima v ON o.ano_ocorrencia = v.ano_ocorrencia AND o.sequencia = v.sequencia_ocorrencia
+WHERE o.municipio_fato = 'Porto Alegre' AND v.sexo = 'Masculino' AND v.idade BETWEEN 0 AND 12
+GROUP BY o.tipo_fato
+ORDER BY total DESC, o.tipo_fato ASC
+LIMIT 10
+Esperado: linhas=10; ordenada_sha256=17c9d9c64567d5770dae3f1f0e123673941cc5418679cbf4ad6777a4d648b43d
+Erro: (nenhum)
+
+--- ID 292 (status=ERRO) ---
+Pergunta: Quais os 5 tipos de ocorrência mais comuns no Niterói de Canoas?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Niterói' AND local_fato LIKE '%Canoas%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Niterói' AND local_fato LIKE '%Canoas%' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=d13689913160ce2ffcdcb763e26d13aaab4fc57b5de10fb248ff7def04a22a44
+Erro: (nenhum)
+
+--- ID 293 (status=ERRO) ---
+Pergunta: Gostaria dos 10 crimes mais frequentes no Partenon, em Porto Alegre
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND local_fato = 'Partenon' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND local_fato = 'Partenon' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=ae122815c0665468f9753a43970558b28a0f0a268e0b9d135b5178deb746c0c6
+Erro: (nenhum)
+
+--- ID 294 (status=ERRO) ---
+Pergunta: Quais os 5 tipos de ocorrência mais frequentes no Cristal, em Porto Alegre?
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Cristal' AND municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Cristal' AND municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=d37d641192fe24a47cd4d9cace9deb52a42671ca738325150d18e5a6fa313b65
+Erro: (nenhum)
+
+--- ID 295 (status=ERRO) ---
+Pergunta: No Águas Claras de Viamão, liste os 10 crimes mais frequentes
+Resposta: SELECT o.tipo_fato, COUNT(*) AS total
+FROM ocorrencia o
+JOIN vitima v ON o.ano_ocorrencia = v.ano_ocorrencia AND o.sequencia = v.sequencia_ocorrencia
+WHERE o.municipio_fato = 'Águas Claras' AND o.bairro = 'Viamão'
+GROUP BY o.tipo_fato
+ORDER BY total DESC, o.tipo_fato ASC
+LIMIT 10
+SQL extraido: SELECT o.tipo_fato, COUNT(*) AS total
+FROM ocorrencia o
+JOIN vitima v ON o.ano_ocorrencia = v.ano_ocorrencia AND o.sequencia = v.sequencia_ocorrencia
+WHERE o.municipio_fato = 'Águas Claras' AND o.bairro = 'Viamão'
+GROUP BY o.tipo_fato
+ORDER BY total DESC, o.tipo_fato ASC
+LIMIT 10
+Esperado: linhas=10; ordenada_sha256=7bdca2b2cbc45cde1f4ca6d918236fee22deef0092453a456d79e4dacbd7ed9a
+Erro: (nenhum)
+
+--- ID 296 (status=ERRO) ---
+Pergunta: Quero ver os 5 tipos de ocorrência mais comuns no Glória, em Porto Alegre
+Resposta: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Glória' AND municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+SQL extraido: SELECT tipo_enquadramento, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Glória' AND municipio_fato = 'Porto Alegre' GROUP BY tipo_enquadramento ORDER BY total DESC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=a927986eb4a91fd9a1630a64be8ba0ae15ef8780f236076aaad85264ca76cbfe
+Erro: (nenhum)
+
+--- ID 297 (status=ERRO) ---
+Pergunta: Quais os 5 bairros de Porto Alegre com mais furtos?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND tipo_enquadramento = 'Furto' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND tipo_enquadramento = 'Furto' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=565db6c4d26980d24b37f94a935dc099e4bde40da2e1398c47af8838339f5787
+Erro: (nenhum)
+
+--- ID 298 (status=ERRO) ---
+Pergunta: Em Porto Alegre, quais os 5 bairros com maior número de ameaças?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND tipo_enquadramento = 'Ameaça' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND tipo_enquadramento = 'Ameaça' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=bb94d4b8efe2ddb71863e5472ad0a5f7ae17d0aa0246741f3bc529a462e1a7a1
+Erro: (nenhum)
+
+--- ID 299 (status=ERRO) ---
+Pergunta: Me mostre os 5 bairros porto-alegrenses com mais homicídios
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio' AND municipio_fato = 'Porto Alegre' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio' AND municipio_fato = 'Porto Alegre' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=c09fadd09863a21e59a3e0541cd83b7f855fef133293cb0c9b6380b034e0ac42
+Erro: (nenhum)
+
+--- ID 300 (status=ERRO) ---
+Pergunta: Quais os 5 bairros de Porto Alegre com mais lesões corporais?
+Resposta: SELECT bairro, SUM(qtd_vitimas) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND tipo_enquadramento = 'Lesão Corporal' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+SQL extraido: SELECT bairro, SUM(qtd_vitimas) AS total FROM ocorrencia WHERE municipio_fato = 'Porto Alegre' AND tipo_enquadramento = 'Lesão Corporal' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 5
+Esperado: linhas=5; ordenada_sha256=768b59db2a0f88c83bfc6a35763807912724f5bc9851feabf7d6be6435e0a110
+Erro: (nenhum)
+

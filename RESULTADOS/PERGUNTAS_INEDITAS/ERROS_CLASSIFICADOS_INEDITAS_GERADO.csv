@@ -1,0 +1,14 @@
+id,cenario,classificacao,relato,confianca
+1,baseline,indeterminado,heuristica nao classificou,indeterminado
+2,baseline,indeterminado,heuristica nao classificou,indeterminado
+3,baseline,4j,faltou ORDER BY,alta
+4,baseline,indeterminado,heuristica nao classificou,indeterminado
+1,zero_shot,4i,sem unaccent e com = em vez de ILIKE,alta
+2,zero_shot,4i,sem unaccent e com = em vez de ILIKE,alta
+3,zero_shot,4i,sem unaccent e com = em vez de ILIKE,alta
+4,zero_shot,4i,sem unaccent e com = em vez de ILIKE,alta
+5,zero_shot,4i,sem unaccent e com = em vez de ILIKE,alta
+2,few_shot,indeterminado,heuristica nao classificou,indeterminado
+3,few_shot,indeterminado,heuristica nao classificou,indeterminado
+4,few_shot,indeterminado,heuristica nao classificou,indeterminado
+5,few_shot,4n,falta bairro IS NOT NULL,alta

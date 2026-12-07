@@ -1,0 +1,6 @@
+id,lote,categoria,pergunta,acertou_baseline,acertou_zero_shot,acertou_few_shot
+1,1,filtro_simples,Qual o volume de homicídios dolosos na capital gaúcha?,False,False,True
+2,2,filtro_temporal,Quantos furtos ocorreram na última semana de dezembro de 2025?,False,False,False
+3,3,agregacao,Quais os três meses com maior número de roubos em 2025?,False,False,False
+4,4,filtro_vitima,Qual a idade média das vítimas de feminicídio?,False,False,False
+5,5,filtro_bairro,Quais os 10 bairros de Canoas com mais ameaças?,True,False,False

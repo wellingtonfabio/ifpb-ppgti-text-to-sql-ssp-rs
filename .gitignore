@@ -1,0 +1,42 @@
+# 1. Pastas de anotacao e acompanhamento (nao vao para o repo)
+TEMP/
+TEMP_TRABALHO_ESCRITO/
+
+# 2. Anotacoes pessoais na raiz
+ANOTAÇÕES ORIENTADOR.txt
+COMANDO INICIAL 25-11.txt
+
+# 3. Artefato do Google Drive
+.tmp.driveupload/
+
+# 4. Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 5. Backup do analise.py
+SCRIPTS/analiseBK.py
+
+# 6. CSVs originais da SSP-RS (excedem o limite de 100 MB do GitHub)
+DATASET/SPJ_DADOS_ABERTOS_OCORRENCIAS_JAN_DEZ_2025.csv
+DATASET/SPJ_DADOS_ABERTOS_OCORRENCIAS_JAN_SET_2026.csv
+
+# 7. Zips antigos da SSP-RS (substituidos pelos novos zips criados manualmente)
+DATASET/16112418-spj-dados-abertos-ocorrencias-jan-dez-2025-em-06-10-2026.zip
+DATASET/16112425-spj-dados-abertos-ocorrencias-jan-set-2026-em-06-10-2026.zip
+
+# 8. Versoes Excel dos TESTES (o CSV e a fonte)
+TESTES/*.xlsx
+
+# 9. Sistema operacional
+Thumbs.db
+.DS_Store
+
+# 10. Checkpoints do Jupyter e arquivos auxiliares do LaTeX
+.ipynb_checkpoints/
+TRABALHO_ESCRITO/*.aux
+TRABALHO_ESCRITO/*.bbl
+TRABALHO_ESCRITO/*.blg
+TRABALHO_ESCRITO/*.log
+TRABALHO_ESCRITO/*.out
+TRABALHO_ESCRITO/*.synctex.gz

@@ -1,0 +1,38 @@
+
+=== Inicio/retomada. Cenario few_shot ===
+Data: 2026-11-16 16:02:54
+Entrada: ..\TESTES\perguntas_ineditas.csv
+Saida:   ..\RESULTADOS\PERGUNTAS_INEDITAS\few_shot.csv
+Ja processados: 0. A processar: 5.
+
+--- ID 2 (status=ERRO) ---
+Pergunta: Quantos furtos ocorreram na última semana de dezembro de 2025?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE data_fato BETWEEN '2025-12-25' AND '2025-12-31' AND unaccent(tipo_enquadramento) ILIKE unaccent('FURTO');
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE data_fato BETWEEN '2025-12-25' AND '2025-12-31' AND unaccent(tipo_enquadramento) ILIKE unaccent('FURTO');
+Esperado: 1810
+Erro: (nenhum)
+
+--- ID 3 (status=ERRO) ---
+Pergunta: Quais os três meses com maior número de roubos em 2025?
+Resposta: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND unaccent(tipo_enquadramento) ILIKE unaccent('ROUBO') GROUP BY mes ORDER BY total DESC, mes ASC LIMIT 3
+SQL extraido: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE EXTRACT(YEAR FROM data_fato) = 2025 AND unaccent(tipo_enquadramento) ILIKE unaccent('ROUBO') GROUP BY mes ORDER BY total DESC, mes ASC LIMIT 3
+Esperado: linhas=3; ordenada_sha256=temp
+Erro: (nenhum)
+
+--- ID 4 (status=ERRO_SQL) ---
+Pergunta: Qual a idade média das vítimas de feminicídio?
+Resposta: SELECT AVG(idade) FROM vitima WHERE unaccent(sexo) ILIKE unaccent('FEMININO') AND unaccent(tipo_enquadramento) ILIKE unaccent('FEMINICÍDIO')
+SQL extraido: SELECT AVG(idade) FROM vitima WHERE unaccent(sexo) ILIKE unaccent('FEMININO') AND unaccent(tipo_enquadramento) ILIKE unaccent('FEMINICÍDIO')
+Esperado: float=38.91
+Erro: PG 42703: column "tipo_enquadramento" does not exist
+LINE 1: ...ent(sexo) ILIKE unaccent('FEMININO') AND unaccent(tipo_enqua...
+                                                             ^
+
+
+--- ID 5 (status=ERRO) ---
+Pergunta: Quais os 10 bairros de Canoas com mais ameaças?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE unaccent(municipio_fato) ILIKE unaccent('Canoas') AND unaccent(tipo_enquadramento) ILIKE unaccent('AMEAÇA') GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE unaccent(municipio_fato) ILIKE unaccent('Canoas') AND unaccent(tipo_enquadramento) ILIKE unaccent('AMEAÇA') GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=temp
+Erro: (nenhum)
+

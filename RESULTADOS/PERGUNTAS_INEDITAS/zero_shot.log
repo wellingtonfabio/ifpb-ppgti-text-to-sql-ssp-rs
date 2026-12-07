@@ -1,0 +1,42 @@
+
+=== Inicio/retomada. Cenario zero_shot ===
+Data: 2026-11-16 15:56:59
+Entrada: ..\TESTES\perguntas_ineditas.csv
+Saida:   ..\RESULTADOS\PERGUNTAS_INEDITAS\zero_shot.csv
+Ja processados: 0. A processar: 5.
+
+--- ID 1 (status=ERRO) ---
+Pergunta: Qual o volume de homicídios dolosos na capital gaúcha?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio doloso' AND municipio_fato = 'Porto Alegre';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Homicídio doloso' AND municipio_fato = 'Porto Alegre';
+Esperado: 284
+Erro: (nenhum)
+
+--- ID 2 (status=ERRO) ---
+Pergunta: Quantos furtos ocorreram na última semana de dezembro de 2025?
+Resposta: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Furto' AND data_fato BETWEEN '2025-12-25' AND '2025-12-31';
+SQL extraido: SELECT COUNT(*) FROM ocorrencia WHERE tipo_enquadramento = 'Furto' AND data_fato BETWEEN '2025-12-25' AND '2025-12-31';
+Esperado: 1810
+Erro: (nenhum)
+
+--- ID 3 (status=ERRO) ---
+Pergunta: Quais os três meses com maior número de roubos em 2025?
+Resposta: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE ano_ocorrencia = 2025 AND tipo_enquadramento = 'Roubo' GROUP BY mes ORDER BY total DESC, mes ASC LIMIT 3
+SQL extraido: SELECT EXTRACT(MONTH FROM data_fato) AS mes, COUNT(*) AS total FROM ocorrencia WHERE ano_ocorrencia = 2025 AND tipo_enquadramento = 'Roubo' GROUP BY mes ORDER BY total DESC, mes ASC LIMIT 3
+Esperado: linhas=3; ordenada_sha256=temp
+Erro: (nenhum)
+
+--- ID 4 (status=ERRO) ---
+Pergunta: Qual a idade média das vítimas de feminicídio?
+Resposta: SELECT AVG(idade) FROM vitima WHERE ano_ocorrencia IN (SELECT ano_ocorrencia FROM ocorrencia WHERE tipo_enquadramento = 'Feminicídio')
+SQL extraido: SELECT AVG(idade) FROM vitima WHERE ano_ocorrencia IN (SELECT ano_ocorrencia FROM ocorrencia WHERE tipo_enquadramento = 'Feminicídio')
+Esperado: float=38.91
+Erro: Comparacao falhou: float() argument must be a string or a real number, not 'NoneType'
+
+--- ID 5 (status=ERRO) ---
+Pergunta: Quais os 10 bairros de Canoas com mais ameaças?
+Resposta: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Canoas' AND tipo_enquadramento = 'Ameaça' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+SQL extraido: SELECT bairro, COUNT(*) AS total FROM ocorrencia WHERE municipio_fato = 'Canoas' AND tipo_enquadramento = 'Ameaça' GROUP BY bairro ORDER BY total DESC, bairro ASC LIMIT 10
+Esperado: linhas=10; ordenada_sha256=temp
+Erro: (nenhum)
+
